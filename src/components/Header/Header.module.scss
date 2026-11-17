@@ -1,0 +1,171 @@
+@use "../../styles/mixins" as *;
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+  color: var(--brown);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brandIcon {
+  width: clamp(40px, 4vw, 52px);
+  transition: transform 0.5s var(--ease-bounce);
+}
+
+@include hover {
+  .brand:hover .brandIcon {
+    transform: rotate(-10deg) scale(1.08);
+  }
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brandJa {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.brandTag {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    display: none;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1vw, 12px);
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.el {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 16px;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.indicator {
+  position: absolute;
+  top: calc(100% - 8px);
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blush);
+  box-shadow: 0 0 0 2px var(--brown);
+  transform: translateX(-50%) scale(0);
+  transition: transform 0.25s var(--ease-bounce);
+}
+
+@include hover {
+  .el:hover .indicator {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+// ── Botón de menú ───────────────────────────
+.burgerWrap {
+  position: fixed;
+  top: clamp(14px, 2vw, 24px);
+  right: clamp(14px, 2vw, 24px);
+  z-index: 60;
+  // En escritorio arranca oculto; GSAP lo escala al hacer scroll.
+  transform: scale(0);
+
+  @include mobile {
+    transform: none;
+  }
+}
+
+.burgerButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(58px, 5.4vw, 80px);
+  height: clamp(58px, 5.4vw, 80px);
+  border-radius: 50%;
+  background: var(--brown);
+  border: 2px solid var(--cream);
+  box-shadow: 0 6px 18px rgba(59, 36, 28, 0.22);
+  transition: background-color 0.3s;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline-color: var(--blush);
+  }
+}
+
+.burger {
+  position: relative;
+  width: 44%;
+
+  &::before,
+  &::after {
+    content: "";
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 3px;
+    margin: auto;
+    border-radius: 3px;
+    background: var(--cream);
+    transition: transform 0.3s;
+  }
+
+  &::before {
+    top: 6px;
+  }
+
+  &::after {
+    top: -6px;
+  }
+}
+
+.burgerActive {
+  background: var(--blush);
+
+  .burger::before {
+    transform: rotate(-45deg);
+    top: 1.5px;
+    background: var(--brown);
+  }
+
+  .burger::after {
+    transform: rotate(45deg);
+    top: -1.5px;
+    background: var(--brown);
+  }
+}

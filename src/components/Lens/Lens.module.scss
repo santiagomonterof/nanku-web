@@ -1,0 +1,114 @@
+@use "../../styles/mixins" as *;
+
+.lens {
+  position: relative;
+  z-index: 2;
+  min-height: min(92vh, 860px);
+  overflow: hidden;
+  overflow: clip;
+  background: var(--cream);
+  border-top: 2px solid var(--line);
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.base,
+.mask {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: inherit;
+  padding: clamp(90px, 14vh, 150px) var(--gutter);
+}
+
+.base {
+  color: var(--brown);
+}
+
+// La capa traducida ocupa el mismo lugar y solo se ve a través del círculo.
+.mask {
+  position: absolute;
+  inset: 0;
+  background: var(--blush);
+  color: var(--brown);
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 calc(100% - 1px), transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 calc(100% - 1px), transparent 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 0 0;
+  mask-size: 0 0;
+  will-change: mask-position, mask-size;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 3vh, 32px);
+  text-align: center;
+}
+
+.eyebrow {
+  @include eyebrow;
+}
+
+.big {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 7.6vw, 8rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  cursor: default;
+
+  // Aunque sea japonés, va con la tipografía de títulos de la marca.
+  &[lang] {
+    font-family: var(--font-display);
+  }
+
+  span {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+.small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: clamp(1rem, 1.5vw, 1.4rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.smallHeart {
+  width: 1em;
+}
+
+.hint {
+  position: absolute;
+  bottom: clamp(22px, 5vh, 48px);
+  left: 0;
+  width: 100%;
+  text-align: center;
+  @include eyebrow;
+  font-size: 0.75rem;
+  color: var(--text-soft);
+  pointer-events: none;
+}
+
+.hintTouch {
+  display: none;
+}
+
+@include touch {
+  .hintMouse {
+    display: none;
+  }
+
+  .hintTouch {
+    display: inline;
+  }
+}

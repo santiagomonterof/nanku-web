@@ -1,0 +1,44 @@
+@use "../../styles/mixins" as *;
+
+.line {
+  position: relative;
+  width: 100%;
+  height: 2px;
+}
+
+// Zona sensible: fina en reposo, se agranda al entrar para poder "tirar" de la línea.
+.box {
+  position: relative;
+  top: -18px;
+  z-index: 1;
+  width: 100%;
+  height: 36px;
+
+  @include hover {
+    &:hover {
+      top: -100px;
+      height: 200px;
+    }
+  }
+
+  @include touch {
+    display: none;
+  }
+}
+
+.svg {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  overflow: visible;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2px;
+    stroke-linecap: round;
+  }
+}

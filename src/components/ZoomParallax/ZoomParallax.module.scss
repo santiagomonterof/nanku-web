@@ -1,0 +1,124 @@
+@use "../../styles/mixins" as *;
+
+.container {
+  position: relative;
+  z-index: 2;
+  height: 300vh;
+  background: var(--cream);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.el {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+
+  .imageContainer {
+    position: relative;
+    width: 25vw;
+    height: 25vh;
+    overflow: hidden;
+    overflow: clip;
+    border-radius: clamp(8px, 1.1vw, 18px);
+    background: var(--cream-deep);
+
+    img {
+      object-fit: cover;
+    }
+  }
+
+  // La central queda por encima: es la que termina a pantalla completa.
+  &:nth-of-type(1) {
+    z-index: 1;
+  }
+
+  &:nth-of-type(2) .imageContainer {
+    top: -30vh;
+    left: 5vw;
+    width: 35vw;
+    height: 30vh;
+  }
+
+  &:nth-of-type(3) .imageContainer {
+    top: -10vh;
+    left: -25vw;
+    width: 20vw;
+    height: 45vh;
+  }
+
+  &:nth-of-type(4) .imageContainer {
+    left: 27.5vw;
+    width: 25vw;
+    height: 25vh;
+  }
+
+  &:nth-of-type(5) .imageContainer {
+    top: 27.5vh;
+    left: 5vw;
+    width: 20vw;
+    height: 25vh;
+  }
+
+  &:nth-of-type(6) .imageContainer {
+    top: 27.5vh;
+    left: -22.5vw;
+    width: 30vw;
+    height: 25vh;
+  }
+
+  &:nth-of-type(7) .imageContainer {
+    top: 22.5vh;
+    left: 25vw;
+    width: 15vw;
+    height: 15vh;
+  }
+}
+
+.label {
+  position: absolute;
+  top: clamp(18px, 4vh, 44px);
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  translate: -50% 0;
+  padding: 10px 20px 10px 10px;
+  border: 2.5px solid var(--brown);
+  border-radius: 999px;
+  background: var(--cream);
+  @include eyebrow;
+  white-space: nowrap;
+
+  [lang="ja"] {
+    @include pill;
+    background: var(--brown);
+    color: var(--cream);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@include mobile {
+  // A la izquierda y más compacta, para no quedar debajo del botón de menú.
+  .label {
+    left: 16px;
+    gap: 8px;
+    translate: 0 0;
+    padding: 7px 14px 7px 7px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+}

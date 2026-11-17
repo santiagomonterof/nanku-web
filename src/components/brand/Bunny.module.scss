@@ -1,0 +1,33 @@
+.bunny {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.eye {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: blink 5.4s infinite;
+}
+
+.cheek {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 0.5s var(--ease-bounce);
+}
+
+.bunny:hover .cheek {
+  transform: scale(1.18);
+}
+
+@keyframes blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  94.5% {
+    transform: scaleY(0.1);
+  }
+}

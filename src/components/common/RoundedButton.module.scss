@@ -1,0 +1,93 @@
+@use "../../styles/mixins" as *;
+
+.button {
+  --btn-bg: var(--brown);
+  --btn-fg: var(--cream);
+  --btn-border: var(--brown);
+  --btn-fill: var(--blush);
+  --btn-fg-hover: var(--brown);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  overflow: clip;
+  border-radius: 999px;
+  border: 2px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  // Evita que el relleno se salga del radio en Safari.
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+.md {
+  padding: 1.05em 1.9em 1.1em;
+  font-size: 1rem;
+}
+
+.lg {
+  padding: 1.15em 2.4em 1.2em;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  transition: color 0.35s linear;
+}
+
+.circle {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  height: 150%;
+  border-radius: 50%;
+  background: var(--btn-fill);
+  pointer-events: none;
+}
+
+@include hover {
+  .button:hover .label {
+    color: var(--btn-fg-hover);
+  }
+}
+
+.button:active {
+  scale: 0.97;
+}
+
+.outline {
+  --btn-bg: transparent;
+  --btn-fg: var(--brown);
+  --btn-border: var(--brown);
+  --btn-fill: var(--brown);
+  --btn-fg-hover: var(--cream);
+}
+
+.cream {
+  --btn-bg: var(--cream);
+  --btn-fg: var(--brown);
+  --btn-border: var(--cream);
+  --btn-fill: var(--blush);
+  --btn-fg-hover: var(--brown);
+}
+
+.blush {
+  --btn-bg: var(--blush);
+  --btn-fg: var(--brown);
+  --btn-border: var(--blush);
+  --btn-fill: var(--cream);
+  --btn-fg-hover: var(--brown);
+}

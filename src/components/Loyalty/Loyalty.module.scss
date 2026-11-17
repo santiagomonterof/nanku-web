@@ -1,0 +1,307 @@
+@use "../../styles/mixins" as *;
+
+.section {
+  position: relative;
+  z-index: 4;
+  height: 280vh;
+  margin-top: calc(var(--radius-l) * -1);
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  background: var(--blue);
+  color: var(--brown);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 90px);
+  width: 100%;
+  max-width: calc(1400px + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.eyebrow {
+  @include eyebrow;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 160px;
+  padding-top: 0.9em;
+  border-top: 2px solid var(--brown);
+
+  [lang="ja"] {
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--text-soft);
+  }
+}
+
+.title {
+  @include display;
+  max-width: 12ch;
+  margin-top: clamp(18px, 3.4vh, 40px);
+  font-size: clamp(2.4rem, 5.6vw, 5.6rem);
+}
+
+.lead {
+  max-width: 40ch;
+  margin-top: clamp(14px, 2.6vh, 28px);
+  font-size: clamp(1.02rem, 1.3vw, 1.25rem);
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  margin-top: clamp(20px, 4.5vh, 52px);
+}
+
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.18em;
+  font-family: var(--font-display);
+  line-height: 1;
+}
+
+.countNumber {
+  font-size: clamp(3.4rem, 7vw, 6.6rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.countTotal {
+  font-size: clamp(1.2rem, 2vw, 1.9rem);
+  opacity: 0.55;
+}
+
+.counterHint {
+  max-width: 20ch;
+  @include eyebrow;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+// ── Tarjeta ───────────────────────────────────
+.scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 3vw, 50px);
+  perspective: 1300px;
+}
+
+.cardFloat {
+  position: relative;
+  width: min(640px, 100%);
+  transform-style: preserve-3d;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  aspect-ratio: 1.72;
+  padding: 6.2% 7% 5.4%;
+  overflow: hidden;
+  overflow: clip;
+  border-radius: clamp(14px, 1.9vw, 28px);
+  background: var(--brown);
+  color: var(--cream);
+  box-shadow:
+    0 34px 60px -24px rgba(59, 36, 28, 0.55),
+    0 14px 26px -14px rgba(59, 36, 28, 0.4);
+  // Unidad de medida interna: todo escala con el ancho de la tarjeta.
+  container-type: inline-size;
+  will-change: transform;
+
+  // Textura de papel, como en la pieza impresa.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.16;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+}
+
+.cardTitle {
+  position: relative;
+  @include display;
+  font-size: 7.4cqi;
+  line-height: 1;
+  text-align: center;
+  color: var(--blue);
+}
+
+.slots {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3.4cqi 5.4cqi;
+  width: 84%;
+}
+
+.slot {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.stamp {
+  position: absolute;
+  inset: 9% 12% 9% 10%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardFoot {
+  position: relative;
+  font-size: 1.72cqi;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.glare {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.2), transparent 42%);
+  pointer-events: none;
+}
+
+.badge {
+  position: absolute;
+  top: -15%;
+  right: -7%;
+  display: grid;
+  place-items: center;
+  width: 27%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 10px 14px rgba(59, 36, 28, 0.3));
+}
+
+.badgeStar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  polygon {
+    fill: var(--blush);
+    stroke: var(--brown);
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+  }
+}
+
+.badgeText {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  @include display;
+  font-size: clamp(0.85rem, 1.9vw, 1.7rem);
+  color: var(--brown);
+}
+
+.badgeHeart {
+  width: 0.7em;
+}
+
+.burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  // Los porcentajes de x/y se refieren a la escena, no al corazón.
+  margin: -10px 0 0 -10px;
+  color: var(--blush);
+  pointer-events: none;
+
+  svg {
+    width: 100%;
+    filter: drop-shadow(0 0 0 var(--brown));
+  }
+}
+
+@include tablet {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: clamp(14px, 3vh, 30px);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .eyebrow {
+    align-items: center;
+  }
+
+  .title {
+    max-width: 16ch;
+    margin-top: 14px;
+    font-size: clamp(2rem, 8.4vw, 3.6rem);
+  }
+
+  .lead {
+    margin-top: 10px;
+    font-size: 0.98rem;
+  }
+
+  .counter {
+    margin-top: 14px;
+  }
+
+  .countNumber {
+    font-size: clamp(2.6rem, 11vw, 4rem);
+  }
+
+  .counterHint {
+    text-align: left;
+  }
+
+  .scene {
+    width: 100%;
+    padding: 8px 0 0;
+  }
+
+  .cardFloat {
+    width: min(520px, 92%);
+  }
+}
+
+@media (max-height: 700px) and (max-width: 1023px) {
+  .lead {
+    display: none;
+  }
+}

@@ -1,0 +1,176 @@
+@use "../../styles/mixins" as *;
+
+.concept {
+  position: relative;
+  z-index: 2;
+  padding: clamp(80px, 14vh, 180px) var(--gutter) clamp(70px, 12vh, 150px);
+  background: var(--cream);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.9fr) 4fr;
+  gap: clamp(24px, 5vw, 90px);
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  @include mobile {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.eyebrow {
+  @include eyebrow;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 0.9em;
+  border-top: 2px solid var(--brown);
+
+  [lang="ja"] {
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--text-soft);
+  }
+
+  @include mobile {
+    flex: 1;
+  }
+}
+
+.asideBunny {
+  position: sticky;
+  top: 22vh;
+  width: clamp(84px, 9vw, 150px);
+
+  @include mobile {
+    position: static;
+    width: 68px;
+  }
+}
+
+.paragraph {
+  font-size: clamp(1.7rem, 3.9vw, 4rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 46ch;
+  margin-top: clamp(32px, 6vh, 72px);
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  color: var(--text-soft);
+
+  strong {
+    font-weight: 600;
+    color: var(--brown);
+  }
+}
+
+.noteHeart {
+  flex: none;
+  width: 22px;
+  margin-top: 0.3em;
+  color: var(--blush);
+}
+
+// ── Valores ───────────────────────────────────
+.values {
+  max-width: 1400px;
+  margin: clamp(80px, 14vh, 170px) auto 0;
+}
+
+.valuesTitle {
+  @include display;
+  max-width: 14ch;
+  font-size: clamp(2.4rem, 6vw, 5.6rem);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2.4vw, 36px);
+  margin-top: clamp(36px, 6vh, 72px);
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: clamp(220px, 24vw, 340px);
+  padding: clamp(24px, 2.8vw, 40px);
+  border: 3px solid var(--brown);
+  border-radius: var(--radius-l);
+  transform-origin: 50% 100%;
+
+  @include tablet {
+    min-height: 0;
+  }
+}
+
+.blue {
+  background: var(--blue);
+}
+
+.butter {
+  background: var(--butter);
+}
+
+.blush {
+  background: var(--blush);
+}
+
+.cardJa {
+  @include pill;
+  align-self: flex-start;
+  background: var(--brown);
+  color: var(--cream);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+}
+
+.cardTitle {
+  @include display;
+  margin-top: auto;
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+
+  @include tablet {
+    margin-top: 18px;
+  }
+}
+
+.cardText {
+  max-width: 28ch;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+}
+
+.cardIndex {
+  position: absolute;
+  top: clamp(22px, 2.6vw, 38px);
+  right: clamp(24px, 2.8vw, 40px);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  opacity: 0.55;
+}

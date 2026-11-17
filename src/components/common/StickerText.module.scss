@@ -1,0 +1,48 @@
+@use "../../styles/mixins" as *;
+
+.sticker {
+  --sticker-fill: var(--blue);
+  --sticker-stroke: var(--brown);
+
+  @include display;
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  color: var(--sticker-fill);
+  // Aire para que el contorno no se corte en contenedores con overflow.
+  padding: 0.12em 0.14em;
+  margin: -0.12em -0.14em;
+
+  &::before {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: inherit;
+    color: var(--sticker-stroke);
+    -webkit-text-stroke: 0.2em var(--sticker-stroke);
+    paint-order: stroke fill;
+    pointer-events: none;
+  }
+}
+
+.blue {
+  --sticker-fill: var(--blue);
+}
+
+.butter {
+  --sticker-fill: var(--butter);
+}
+
+.cream {
+  --sticker-fill: var(--cream);
+}
+
+.blush {
+  --sticker-fill: var(--blush);
+}
+
+.invert {
+  --sticker-stroke: var(--cream);
+  --sticker-fill: var(--brown);
+}

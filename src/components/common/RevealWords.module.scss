@@ -1,0 +1,19 @@
+.reveal {
+  // Las máscaras son inline-block: sin esto el interlineado se dispara.
+  line-height: inherit;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  overflow: clip;
+  vertical-align: top;
+  // Aire para acentos y descendentes (Cherry Bomb es muy alta).
+  padding: 0.16em 0.04em 0.12em;
+  margin: -0.16em -0.04em -0.12em;
+}
+
+.word {
+  display: inline-block;
+  will-change: transform;
+}

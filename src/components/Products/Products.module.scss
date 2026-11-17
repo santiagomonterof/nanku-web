@@ -1,0 +1,253 @@
+@use "../../styles/mixins" as *;
+
+.products {
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(90px, 15vh, 190px);
+  background: var(--cream);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.9fr) 4fr;
+  gap: clamp(20px, 5vw, 90px);
+  max-width: calc(1400px + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eyebrow {
+  @include eyebrow;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-self: start;
+  padding-top: 0.9em;
+  border-top: 2px solid var(--brown);
+
+  [lang="ja"] {
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--text-soft);
+  }
+}
+
+.title {
+  @include display;
+  grid-column: 2;
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 7.4vw, 7.4rem);
+
+  @include mobile {
+    grid-column: 1;
+  }
+}
+
+.lead {
+  grid-column: 2;
+  max-width: 44ch;
+  font-size: clamp(1.02rem, 1.3vw, 1.25rem);
+  color: var(--text-soft);
+
+  @include mobile {
+    grid-column: 1;
+  }
+}
+
+// ── Pila de tarjetas ──────────────────────────
+.stack {
+  position: relative;
+  margin-top: clamp(10px, 4vh, 60px);
+}
+
+.cardContainer {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 0 var(--gutter);
+}
+
+.card {
+  --card-bg: var(--blue);
+  --card-fg: var(--brown);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3.4vw, 56px);
+  width: min(1240px, 100%);
+  height: min(620px, 76vh);
+  padding: clamp(22px, 3.2vw, 52px);
+  border: 3px solid var(--brown);
+  border-radius: var(--radius-l);
+  background: var(--card-bg);
+  color: var(--card-fg);
+  transform-origin: top;
+  will-change: transform;
+}
+
+.blue {
+  --card-bg: var(--blue);
+}
+
+.butter {
+  --card-bg: var(--butter);
+}
+
+.brown {
+  --card-bg: var(--brown);
+  --card-fg: var(--cream);
+  border-color: var(--cream);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.index {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  letter-spacing: 0.04em;
+
+  span {
+    opacity: 0.5;
+  }
+}
+
+.ja {
+  @include pill;
+  background: var(--brown);
+  color: var(--cream);
+  font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+  letter-spacing: 0.06em;
+}
+
+.brown .ja {
+  background: var(--cream);
+  color: var(--brown);
+}
+
+.name {
+  margin-top: clamp(14px, 4vh, 48px);
+  font-size: clamp(2.5rem, 5.4vw, 5.6rem);
+}
+
+.brown .nameSticker {
+  --sticker-stroke: var(--brown-deep);
+}
+
+.description {
+  max-width: 42ch;
+  margin-top: clamp(12px, 2.4vh, 26px);
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.5;
+}
+
+.notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: clamp(12px, 2.2vh, 24px);
+  font-size: clamp(0.9rem, 1.02vw, 1rem);
+  font-weight: 600;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.noteHeart {
+  width: 14px;
+  color: var(--blush);
+}
+
+.blue .noteHeart,
+.butter .noteHeart {
+  color: var(--brown);
+}
+
+.cta {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.imageContainer {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  border: 3px solid var(--brown);
+  border-radius: clamp(18px, 2.4vw, 36px);
+  background: var(--cream-deep);
+  // Recorte redondeado estable mientras la foto escala (Safari).
+  isolation: isolate;
+}
+
+.brown .imageContainer {
+  border-color: var(--cream);
+}
+
+.inner {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+@include mobile {
+  .cardContainer {
+    height: 100svh;
+    padding: 0 14px;
+  }
+
+  .card {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 0.8fr) auto;
+    gap: 16px;
+    height: min(640px, 84svh);
+    padding: 16px 16px 20px;
+  }
+
+  .imageContainer {
+    order: -1;
+    min-height: 0;
+  }
+
+  .name {
+    margin-top: 12px;
+    font-size: clamp(2.2rem, 11.5vw, 3.2rem);
+  }
+
+  .description {
+    font-size: 0.95rem;
+    line-height: 1.42;
+  }
+
+  .notes {
+    display: none;
+  }
+
+  .cta {
+    padding-top: 14px;
+  }
+}

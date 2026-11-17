@@ -1,0 +1,386 @@
+@use "../../styles/mixins" as *;
+
+.hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: var(--header-h);
+  overflow: hidden;
+  overflow: clip;
+  background: var(--cream);
+  isolation: isolate;
+}
+
+// ── Logo ──────────────────────────────────────
+.center {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 1vh var(--gutter) 2vh;
+  // Deja pasar el cursor a lo que hay detrás, salvo sobre el propio logo.
+  pointer-events: none;
+}
+
+// Logo primario del manual: el conejo a la izquierda y el logotipo a la derecha.
+// Las posiciones (en %) salen de las medidas originales: 935.17 × 398.
+.lockup {
+  position: relative;
+  width: min(64vw, 112vh, 1180px);
+  aspect-ratio: 935.17 / 398;
+  color: var(--brown);
+  will-change: transform;
+}
+
+.bunny {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 37.52%;
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: 50% 80%;
+}
+
+.bunnyFloat {
+  animation: bunnyFloat 5.2s ease-in-out infinite alternate;
+  transform-origin: 50% 85%;
+}
+
+.word {
+  position: absolute;
+  top: 23.92%;
+  left: 34.85%;
+  width: 64.29%;
+  pointer-events: auto;
+}
+
+.kana {
+  position: absolute;
+  top: 72.24%;
+  left: 43.16%;
+  width: 28.03%;
+  height: auto;
+  overflow: visible;
+}
+
+.tagline {
+  max-width: 40ch;
+  margin-top: clamp(14px, 3.2vh, 40px);
+  font-size: clamp(0.98rem, 1.25vw, 1.2rem);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-soft);
+
+  strong {
+    font-weight: 600;
+    color: var(--brown);
+  }
+}
+
+// Tablets en vertical: sobra alto, así que el logo puede crecer.
+@media (min-width: 768px) and (orientation: portrait) {
+  .lockup {
+    width: min(82vw, 1180px);
+  }
+
+  .tagline {
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  }
+}
+
+// Logo secundario (apilado y centrado) para pantallas angostas.
+@include mobile {
+  .lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(86vw, 460px);
+    aspect-ratio: auto;
+  }
+
+  .bunny,
+  .word,
+  .kana {
+    position: relative;
+    top: auto;
+    left: auto;
+  }
+
+  .bunny {
+    width: 50%;
+    margin-bottom: -3%;
+  }
+
+  .word {
+    width: 100%;
+
+    // Centra "NAISA" bajo "NANKURU", como en el logo secundario.
+    :global(g[data-line="2"]) {
+      transform: translateX(86.68px);
+    }
+  }
+
+  .kana {
+    width: 46%;
+    margin-top: 1.5%;
+  }
+
+  .tagline {
+    max-width: 30ch;
+  }
+}
+
+// ── Flotantes ─────────────────────────────────
+.floaters,
+.planeScroll,
+.plane {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floaters {
+  z-index: 1;
+}
+
+.plane {
+  will-change: transform;
+}
+
+.floater {
+  position: absolute;
+  rotate: var(--r, 0deg);
+}
+
+.pop {
+  width: 100%;
+  height: 100%;
+}
+
+.photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overflow: clip;
+  border: 3px solid var(--brown);
+  border-radius: clamp(16px, 2.2vw, 34px);
+  background: var(--cream-deep);
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.photoA {
+  --r: -7deg;
+  top: 15%;
+  left: 3.5%;
+  width: clamp(120px, 15vw, 240px);
+  aspect-ratio: 4 / 3;
+}
+
+.photoB {
+  --r: 8deg;
+  right: 4.5%;
+  bottom: 25%;
+  width: clamp(104px, 12.5vw, 200px);
+  aspect-ratio: 1;
+}
+
+.photoC {
+  --r: 5deg;
+  top: 13%;
+  right: 8%;
+  width: clamp(92px, 10.5vw, 170px);
+  aspect-ratio: 4 / 5;
+}
+
+.pill {
+  @include pill;
+  border: 2.5px solid var(--brown);
+  font-size: clamp(0.8rem, 1.05vw, 1.05rem);
+  letter-spacing: 0.04em;
+}
+
+.pillBrown {
+  background: var(--brown);
+  color: var(--cream);
+}
+
+.pillBlue {
+  background: var(--blue);
+  color: var(--brown);
+}
+
+.pillButter {
+  background: var(--butter);
+  color: var(--brown);
+}
+
+.pillA {
+  --r: -5deg;
+  top: 12.5%;
+  left: 20.5%;
+}
+
+.pillB {
+  --r: 4deg;
+  right: 15%;
+  bottom: 21%;
+}
+
+.pillC {
+  --r: -6deg;
+  bottom: 29%;
+  left: 7%;
+}
+
+.heart {
+  display: block;
+  width: 100%;
+  color: var(--blush);
+}
+
+.heartA {
+  --r: 14deg;
+  top: 30%;
+  right: 3%;
+  width: clamp(22px, 2.4vw, 38px);
+}
+
+.heartB {
+  --r: -12deg;
+  top: 37%;
+  left: 12%;
+  width: clamp(18px, 1.9vw, 30px);
+}
+
+.heartC {
+  --r: 10deg;
+  bottom: 33%;
+  right: 27%;
+  width: clamp(14px, 1.5vw, 24px);
+}
+
+.drift1 {
+  animation: drift 6s ease-in-out infinite alternate;
+}
+
+.drift2 {
+  animation: drift 7.4s ease-in-out -2s infinite alternate-reverse;
+}
+
+.drift3 {
+  animation: drift 5.2s ease-in-out -1s infinite alternate;
+}
+
+@include mobile {
+  .photoA {
+    top: 12.5%;
+    left: -5%;
+    width: 31vw;
+  }
+
+  .photoC {
+    top: 11%;
+    right: -4%;
+    width: 25vw;
+  }
+
+  .photoB {
+    right: 3%;
+    bottom: 17.5%;
+    width: 24vw;
+  }
+
+  .pillA {
+    top: auto;
+    bottom: 19.5%;
+    left: 5%;
+  }
+
+  .pillB,
+  .pillC,
+  .heartC {
+    display: none;
+  }
+
+  .heartA {
+    top: 27%;
+    right: 8%;
+  }
+
+  .heartB {
+    top: 28%;
+    left: 6%;
+  }
+}
+
+// ── Texto deslizante ──────────────────────────
+.sliderContainer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: clamp(6px, 1.4vh, 16px) 0 clamp(14px, 2.6vh, 30px);
+  pointer-events: none;
+}
+
+.slider {
+  position: relative;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  font-size: clamp(3.6rem, 10.5vw, 10.5rem);
+  will-change: transform;
+
+  &:nth-of-type(2) {
+    position: absolute;
+    top: 0;
+    left: 100%;
+  }
+}
+
+.marqueeItem {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 0.28em;
+}
+
+.marqueeHeart {
+  width: 0.42em;
+  margin-left: 0.32em;
+  color: var(--brown);
+}
+
+@keyframes bunnyFloat {
+  from {
+    transform: translateY(1.5%) rotate(-1.5deg);
+  }
+  to {
+    transform: translateY(-2.5%) rotate(1.5deg);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 6px, 0) rotate(-1.5deg);
+  }
+  to {
+    transform: translate3d(0, -8px, 0) rotate(1.5deg);
+  }
+}
