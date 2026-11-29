@@ -3,11 +3,10 @@
 import { useRef, type MouseEvent } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import Bunny from "@/components/brand/Bunny";
-import Heart from "@/components/brand/Heart";
 import Magnetic from "@/components/common/Magnetic";
 import RoundedButton from "@/components/common/RoundedButton";
 import { useScrollApi } from "@/components/providers/SmoothScroll";
-import { instagramHref, mapsHref, navItems, orderHref, site } from "@/data/site";
+import { navItems, orderHref, site } from "@/data/site";
 import styles from "./Footer.module.scss";
 
 /**
@@ -26,8 +25,6 @@ export default function Footer() {
   const bunnyRotate = useTransform(scrollYProgress, [0, 1], [-18, 0]);
   const bunnyY = useTransform(scrollYProgress, [0, 1], ["30%", "0%"]);
 
-  const instagram = instagramHref();
-  const hasWhatsapp = Boolean(site.whatsapp);
 
   const go = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -42,14 +39,14 @@ export default function Footer() {
             <motion.div className={styles.bunny} style={{ rotate: bunnyRotate, y: bunnyY }} aria-hidden="true">
               <Bunny fill="var(--brown)" line="var(--cream)" blink lookAt />
             </motion.div>
-            <h2 className={styles.headline}>¡Te esperamos!</h2>
+            <h2 className={styles.headline}>¡Haz tu pedido!</h2>
           </div>
 
           <div className={styles.top}>
             <div className={styles.cta}>
-              <p className={styles.sub}>Ven por tu meron pan recién horneado. Todo va a estar bien.</p>
+              <p className={styles.sub}>Escríbenos por WhatsApp y te lo horneamos con calma. Todo va a estar bien.</p>
               <RoundedButton href={orderHref()} variant="blush" size="lg">
-                Hacer un pedido
+                Pedir por WhatsApp
               </RoundedButton>
             </div>
 
@@ -68,7 +65,7 @@ export default function Footer() {
               </nav>
 
               <div className={styles.column}>
-                <h3>Horario</h3>
+                <h3>Horario de pedidos</h3>
                 <p>{site.hours.label}</p>
                 <p>
                   {site.hours.open} a {site.hours.close}
@@ -76,35 +73,9 @@ export default function Footer() {
               </div>
 
               <div className={styles.column}>
-                <h3>Dirección</h3>
-                <p>{site.address.line1}</p>
-                <p className={styles.soft}>{site.address.line2}</p>
-                <a className={styles.inlineLink} href={mapsHref()} target="_blank" rel="noopener noreferrer">
-                  Cómo llegar
-                </a>
+                <h3>Entregas</h3>
+                <p>{site.area}</p>
               </div>
-
-              {(hasWhatsapp || instagram) && (
-                <div className={styles.column}>
-                  <h3>Contacto</h3>
-                  <ul>
-                    {hasWhatsapp && (
-                      <li>
-                        <a href={orderHref()} target="_blank" rel="noopener noreferrer">
-                          WhatsApp
-                        </a>
-                      </li>
-                    )}
-                    {instagram && (
-                      <li>
-                        <a href={instagram} target="_blank" rel="noopener noreferrer">
-                          Instagram
-                        </a>
-                      </li>
-                    )}
-                  </ul>
-                </div>
-              )}
             </div>
           </div>
 
@@ -117,9 +88,6 @@ export default function Footer() {
           <div className={styles.bottom}>
             <p>
               © {site.year} {site.name} · <span lang="ja">{site.nameJa}</span>
-            </p>
-            <p className={styles.made}>
-              Hecho con <Heart className={styles.madeHeart} /> y mucha calma
             </p>
             <Magnetic strength={0.3}>
               <a href="#inicio" className={styles.toTop} onClick={(e) => go(e, "#inicio")}>

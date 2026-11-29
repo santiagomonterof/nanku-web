@@ -76,10 +76,7 @@ export default function Itadakimasu() {
           text="Cada bolsita sale con un deseo: que la disfrutes"
           className={styles.title}
         />
-        <p className={styles.lead}>
-          «Itadakimasu» es lo que se dice en Japón antes de comer: una forma de agradecer lo que llega a la mesa.
-          Nosotros lo decimos con cada pedido.
-        </p>
+        <p className={styles.lead}></p>
         <RoundedButton href={orderHref()} size="lg">
           Hacer un pedido
         </RoundedButton>

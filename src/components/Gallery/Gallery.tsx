@@ -3,23 +3,23 @@
 import { useRef } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import Bunny from "@/components/brand/Bunny";
 import RevealWords from "@/components/common/RevealWords";
-import storyOpen from "@/assets/images/story-open.jpg";
+import meronpan from "@/assets/images/meronpan.jpg";
 import storyRebrand from "@/assets/images/story-rebrand.jpg";
 import storyMeronpan from "@/assets/images/story-meronpan.jpg";
 import postSataAndagi from "@/assets/images/post-sata-andagi.jpg";
-import postLogo from "@/assets/images/post-logo.jpg";
 import postKarintou from "@/assets/images/post-karintou.jpg";
 import karintouPack from "@/assets/images/karintou-pack.jpg";
 import meronpanPack from "@/assets/images/meronpan-pack.jpg";
 import bags from "@/assets/images/bags.jpg";
-import apron from "@/assets/images/apron.jpg";
 import cards from "@/assets/images/cards.png";
 import loyaltyHand from "@/assets/images/loyalty-hand.jpg";
 import { cx } from "@/lib/cx";
 import styles from "./Gallery.module.scss";
 
-type Tile = {
+type PhotoTile = {
+  kind?: "photo";
   src: StaticImageData;
   alt: string;
   position?: string;
@@ -27,14 +27,24 @@ type Tile = {
   contain?: "butter" | "blue";
 };
 
+/** Tarjeta de color de la marca (sin foto): da aire entre las fotos y evita repetirlas. */
+type BrandTile = {
+  kind: "brand";
+  tone: "blue" | "blush";
+  ja: string;
+  caption: string;
+};
+
+type Tile = PhotoTile | BrandTile;
+
 const columns: Tile[][] = [
   [
-    { src: storyOpen, alt: "Historia: ¡Estamos atendiendo! de lunes a viernes de 10 a 17 h" },
+    { src: meronpan, alt: "Meron pan con su cuadrícula dorada", position: "50% 55%" },
     { src: karintouPack, alt: "Bolsa de karintou con la etiqueta de la marca" },
     { src: postSataAndagi, alt: "Publicación sobre el sata andagi" },
   ],
   [
-    { src: postLogo, alt: "Logotipo de Nankuru Naisa sobre la vitrina" },
+    { kind: "brand", tone: "blue", ja: "なんくる-ないさ-", caption: "Todo va a salir bien" },
     { src: storyMeronpan, alt: "Historia: hoy tenemos meron pan" },
     { src: cards, alt: "Tarjeta de presentación y tarjeta de fidelización", contain: "butter" },
   ],
@@ -45,7 +55,7 @@ const columns: Tile[][] = [
   ],
   [
     { src: loyaltyHand, alt: "Una mano sostiene la tarjeta de fidelización" },
-    { src: apron, alt: "Delantal con el logotipo bordado", position: "70% 50%" },
+    { kind: "brand", tone: "blush", ja: "いただきます", caption: "¡Buen provecho!" },
     { src: meronpanPack, alt: "Meron pan en su empaque", position: "50% 50%" },
   ],
 ];
@@ -53,18 +63,30 @@ const columns: Tile[][] = [
 function Column({ tiles, y }: { tiles: Tile[]; y: MotionValue<string> }) {
   return (
     <motion.div className={styles.column} style={{ y }}>
-      {tiles.map((tile, i) => (
-        <div key={i} className={cx(styles.imageContainer, tile.contain && styles[tile.contain])}>
-          <Image
-            src={tile.src}
-            alt={tile.alt}
-            fill
-            sizes="(max-width: 767px) 50vw, (max-width: 1023px) 34vw, 25vw"
-            placeholder={tile.contain ? "empty" : "blur"}
-            style={{ objectFit: tile.contain ? "contain" : "cover", objectPosition: tile.position }}
-          />
-        </div>
-      ))}
+      {tiles.map((tile, i) =>
+        tile.kind === "brand" ? (
+          <div key={i} className={cx(styles.imageContainer, styles.brandTile, styles[tile.tone])}>
+            <span className={styles.brandBunny} aria-hidden="true">
+              <Bunny sticker blink />
+            </span>
+            <span className={styles.brandJa} lang="ja">
+              {tile.ja}
+            </span>
+            <span className={styles.brandCaption}>{tile.caption}</span>
+          </div>
+        ) : (
+          <div key={i} className={cx(styles.imageContainer, tile.contain && styles[tile.contain])}>
+            <Image
+              src={tile.src}
+              alt={tile.alt}
+              fill
+              sizes="(max-width: 767px) 50vw, (max-width: 1023px) 34vw, 25vw"
+              placeholder={tile.contain ? "empty" : "blur"}
+              style={{ objectFit: tile.contain ? "contain" : "cover", objectPosition: tile.position }}
+            />
+          </div>
+        ),
+      )}
     </motion.div>
   );
 }

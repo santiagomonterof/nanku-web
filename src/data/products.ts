@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
-import meronpanPack from "@/assets/images/meronpan-pack.jpg";
+// Foto de Pexels (H&CO, licencia libre de Pexels: uso comercial sin atribución).
+import meronpanBakery from "@/assets/images/meronpan-bakery.jpg";
 import sataAndagiPack from "@/assets/images/sata-andagi-pack.jpg";
 import karintouPack from "@/assets/images/karintou-pack.jpg";
 
@@ -17,6 +18,8 @@ export type Product = {
   imageAlt: string;
   /** Punto focal de la foto dentro de la tarjeta */
   imagePosition: string;
+  /** Pega la etiqueta de la marca sobre la foto (para fotos sin empaque). */
+  label?: boolean;
   theme: ProductTheme;
 };
 
@@ -29,9 +32,10 @@ export const products: Product[] = [
     description:
       "Un pan dulce característico de la confitería japonesa, también conocido como melonpan. Miga suave por dentro y una capa de galleta crujiente por fuera.",
     notes: ["Corteza de galleta", "Miga esponjosa", "Recién horneado"],
-    image: meronpanPack,
-    imageAlt: "Meron pan de Nankuru Naisa en su empaque con etiqueta",
-    imagePosition: "50% 50%",
+    image: meronpanBakery,
+    imageAlt: "Meron pan recién horneados, con su costra de azúcar, sobre una bandeja de madera",
+    imagePosition: "60% 60%",
+    label: true,
     theme: "blue",
   },
   {

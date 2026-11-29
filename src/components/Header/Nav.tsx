@@ -114,7 +114,7 @@ export default function Nav({ onNavigate, onClose }: NavProps) {
               <Bunny fill="var(--brown)" line="var(--cream)" blink />
             </div>
             <div className={styles.footerInfo}>
-              <p className={styles.footerLabel}>Horario</p>
+              <p className={styles.footerLabel}>Pedidos</p>
               <p>
                 {site.hours.label} · {site.hours.open} a {site.hours.close}
               </p>

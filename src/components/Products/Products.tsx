@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import Heart from "@/components/brand/Heart";
+import ProductLabel from "@/components/brand/ProductLabel";
 import RevealWords from "@/components/common/RevealWords";
 import RoundedButton from "@/components/common/RoundedButton";
 import StickerText from "@/components/common/StickerText";
@@ -99,6 +100,7 @@ function Card({ i, total, product, progress, range, targetScale }: CardProps) {
               style={{ objectPosition: product.imagePosition }}
             />
           </motion.div>
+          {product.label && <ProductLabel name={product.name} ja={product.ja} className={styles.label} />}
         </div>
       </motion.article>
     </div>

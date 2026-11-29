@@ -14,36 +14,37 @@ type LayerProps = {
   onTextLeave?: (e: PointerEvent) => void;
 };
 
-/** Las dos capas comparten exactamente la misma maqueta para que la lente "traduzca" en el sitio. */
+/**
+ * Las dos capas comparten exactamente la misma maqueta para que la lente "traduzca" en el sitio:
+ * por eso cada línea en español tiene un largo parecido a su línea en japonés.
+ * Frase de Okinawa: あまさんむんかみてぃなんくるないさ (Amasan mun kamiti nankuru naisa),
+ * "come algo dulce y todo saldrá bien".
+ */
 function Layer({ variant, onTextEnter, onTextLeave }: LayerProps) {
   const ja = variant === "ja";
   return (
-    <div className={styles.content}>
+    // Todo el bloque (título, frase y línea chica) activa el círculo mediano.
+    <div className={styles.content} onPointerEnter={onTextEnter} onPointerLeave={onTextLeave}>
       <p className={styles.eyebrow}>{ja ? "Proverbio de Okinawa" : "Traducción"}</p>
-      <p
-        className={styles.big}
-        lang={ja ? "ja" : undefined}
-        onPointerEnter={onTextEnter}
-        onPointerLeave={onTextLeave}
-      >
+      <p className={styles.big} lang={ja ? "ja" : undefined}>
         {ja ? (
           <>
-            <span>まくとぅそーけー、</span>
-            <span>なんくるないさ。</span>
+            <span>あまさんむんかみてぃ</span>
+            <span>なんくるないさ</span>
           </>
         ) : (
           <>
-            <span>Haz lo correcto</span>
-            <span>y todo saldrá bien.</span>
+            <span>Come algo dulce y</span>
+            <span>todo saldrá bien.</span>
           </>
         )}
       </p>
       <p className={styles.small}>
         {ja ? (
-          <span lang="ja-Latn">Makutu sōkē, nankuru naisa</span>
+          <span lang="ja-Latn">Amasan mun kamiti nankuru naisa</span>
         ) : (
           <>
-            Confía en el proceso <Heart className={styles.smallHeart} />
+            Un poco de dulzura para tu día <Heart className={styles.smallHeart} />
           </>
         )}
       </p>
@@ -129,10 +130,11 @@ export default function Lens() {
       onPointerEnter={onEnter}
       onPointerLeave={onLeave}
       onPointerUp={onTap}
-      aria-label="Proverbio de Okinawa: haz lo correcto y todo saldrá bien"
+      aria-label="Proverbio de Okinawa: come algo dulce y todo saldrá bien"
     >
       <div className={styles.base}>
-        <Layer variant="ja" />
+        {/* La zona activa es el texto original (la traducción no recibe el cursor). */}
+        <Layer variant="ja" onTextEnter={onTextEnter} onTextLeave={onTextLeave} />
       </div>
 
       <motion.div
@@ -145,7 +147,7 @@ export default function Lens() {
         }}
         aria-hidden="true"
       >
-        <Layer variant="es" onTextEnter={onTextEnter} onTextLeave={onTextLeave} />
+        <Layer variant="es" />
       </motion.div>
 
       <p className={styles.hint} aria-hidden="true">

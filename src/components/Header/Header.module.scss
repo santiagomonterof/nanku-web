@@ -20,16 +20,6 @@
   gap: 12px;
 }
 
-.brandIcon {
-  width: clamp(40px, 4vw, 52px);
-  transition: transform 0.5s var(--ease-bounce);
-}
-
-@include hover {
-  .brand:hover .brandIcon {
-    transform: rotate(-10deg) scale(1.08);
-  }
-}
 
 .brandText {
   display: flex;

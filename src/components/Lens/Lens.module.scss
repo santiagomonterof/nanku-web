@@ -39,6 +39,8 @@
   -webkit-mask-size: 0 0;
   mask-size: 0 0;
   will-change: mask-position, mask-size;
+  // El cursor "atraviesa" la traducción: la zona activa es el texto original de abajo.
+  pointer-events: none;
 }
 
 .content {

@@ -6,10 +6,10 @@ import { motion, useScroll, useTransform, type MotionValue } from "motion/react"
 import bags from "@/assets/images/bags.jpg";
 import meronpanPack from "@/assets/images/meronpan-pack.jpg";
 import postMeronpan from "@/assets/images/post-meronpan.jpg";
-import apron from "@/assets/images/apron.jpg";
+import sataAndagi from "@/assets/images/sata-andagi.jpg";
 import sataAndagiPack from "@/assets/images/sata-andagi-pack.jpg";
-import sign from "@/assets/images/sign.jpg";
-import storefront from "@/assets/images/storefront.jpg";
+import meronpan from "@/assets/images/meronpan.jpg";
+import postKarintou from "@/assets/images/post-karintou.jpg";
 import styles from "./ZoomParallax.module.scss";
 
 type Picture = {
@@ -25,18 +25,24 @@ type Picture = {
 // La primera es la central, la que termina ocupando toda la pantalla.
 const pictures: Picture[] = [
   {
+    src: meronpanPack,
+    alt: "Meron pan empacado con la etiqueta de Nankuru Naisa",
+    to: 4.4,
+    // Se pide la foto al tamaño con el que termina (pantalla completa), no al
+    // del inicio. En vertical se recorta y queda unas 4 veces más ancha que la pantalla.
+    sizes: "(max-width: 767px) 420vw, 120vw",
+  },
+  {
     src: bags,
     alt: "Bolsas de papel de Nankuru Naisa con el conejo y la palabra itadakimasu",
-    to: 4.4,
-    // En vertical la foto se recorta y termina mucho más ancha que la pantalla.
-    sizes: "(max-width: 767px) 280vw, 100vw",
+    to: 5,
+    sizes: "(max-width: 767px) 80vw, 50vw",
   },
-  { src: meronpanPack, alt: "Meron pan empacado con la etiqueta de la marca", to: 5, sizes: "(max-width: 767px) 80vw, 50vw" },
   { src: postMeronpan, alt: "Meron pan recién horneado sobre una rejilla", to: 6, sizes: "(max-width: 767px) 60vw, 34vw", position: "50% 40%" },
-  { src: apron, alt: "Delantal con el logotipo de Nankuru Naisa", to: 5, sizes: "(max-width: 767px) 70vw, 40vw", position: "68% 50%" },
+  { src: sataAndagi, alt: "Sata andagi dorados, recién fritos", to: 5, sizes: "(max-width: 767px) 70vw, 40vw" },
   { src: sataAndagiPack, alt: "Bolsa de sata andagi con etiqueta", to: 6, sizes: "(max-width: 767px) 60vw, 34vw", position: "50% 60%" },
-  { src: sign, alt: "Cartel de bienvenida de Nankuru Naisa en la vereda", to: 8, sizes: "(max-width: 767px) 80vw, 46vw" },
-  { src: storefront, alt: "Letrero de Nankuru Naisa en la fachada", to: 9, sizes: "(max-width: 767px) 50vw, 26vw", position: "60% 50%" },
+  { src: meronpan, alt: "Meron pan con su cuadrícula dorada", to: 8, sizes: "(max-width: 767px) 80vw, 46vw" },
+  { src: postKarintou, alt: "Karintou, bastoncitos crujientes con azúcar", to: 9, sizes: "(max-width: 767px) 50vw, 26vw", position: "50% 40%" },
 ];
 
 function ZoomPicture({ picture, progress, index }: { picture: Picture; progress: MotionValue<number>; index: number }) {

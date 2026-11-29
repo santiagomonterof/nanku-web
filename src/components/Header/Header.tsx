@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Bunny from "@/components/brand/Bunny";
 import Magnetic from "@/components/common/Magnetic";
 import { useAppState } from "@/components/providers/AppState";
 import { useScrollApi } from "@/components/providers/SmoothScroll";
@@ -72,12 +71,10 @@ export default function Header() {
         transition={{ duration: 0.8, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
       >
         <a href="#inicio" className={styles.brand} onClick={(e) => navigate(e, "#inicio")} aria-label="Nankuru Naisa, ir al inicio">
-          <span className={styles.brandIcon}>
-            <Bunny />
-          </span>
+          {/* Solo letras: el conejo ya aparece grande en el centro del inicio. */}
           <span className={styles.brandText}>
             <span className={styles.brandJa} lang="ja">
-              {site.nameJa}
+              {site.taglineJa}
             </span>
             <span className={styles.brandTag}>{site.tagline}</span>
           </span>

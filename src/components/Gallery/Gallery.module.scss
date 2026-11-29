@@ -126,6 +126,39 @@
   background: var(--brown-deep);
 }
 
+// Tarjetas de color de la marca entre las fotos.
+.brandTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.4vw, 16px);
+  padding: 10%;
+  color: var(--brown);
+  text-align: center;
+  container-type: inline-size;
+}
+
+.brandBunny {
+  width: 42cqi;
+}
+
+.brandJa {
+  font-family: var(--font-display);
+  font-size: 11cqi;
+  line-height: 1.1;
+}
+
+.brandCaption {
+  font-size: 6cqi;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.blush {
+  background: var(--blush);
+}
+
 .butter {
   background: var(--butter);
 

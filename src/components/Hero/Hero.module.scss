@@ -6,8 +6,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 100vh;
-  min-height: 100svh;
+  // Alto fijo (no mínimo): los stickers se ubican dentro del espacio libre
+  // entre el encabezado y el texto deslizante, y necesitan conocer su alto.
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
   padding-top: var(--header-h);
   overflow: hidden;
   overflow: clip;
@@ -26,7 +29,9 @@
   justify-content: center;
   width: 100%;
   padding: 1vh var(--gutter) 2vh;
-  // Deja pasar el cursor a lo que hay detrás, salvo sobre el propio logo.
+  // Los stickers miden su tamaño con este espacio (unidades cqw/cqh).
+  container-type: size;
+  // Deja pasar el cursor a los stickers de atrás, salvo sobre el propio logo.
   pointer-events: none;
 }
 
@@ -34,6 +39,7 @@
 // Las posiciones (en %) salen de las medidas originales: 935.17 × 398.
 .lockup {
   position: relative;
+  z-index: 1;
   width: min(64vw, 112vh, 1180px);
   aspect-ratio: 935.17 / 398;
   color: var(--brown);
@@ -63,9 +69,10 @@
   pointer-events: auto;
 }
 
+// Un poco más abajo que en el manual (72,24 %): aire entre el logo y el japonés.
 .kana {
   position: absolute;
-  top: 72.24%;
+  top: 76%;
   left: 43.16%;
   width: 28.03%;
   height: auto;
@@ -131,198 +138,11 @@
 
   .kana {
     width: 46%;
-    margin-top: 1.5%;
+    margin-top: 4.5%;
   }
 
   .tagline {
     max-width: 30ch;
-  }
-}
-
-// ── Flotantes ─────────────────────────────────
-.floaters,
-.planeScroll,
-.plane {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.floaters {
-  z-index: 1;
-}
-
-.plane {
-  will-change: transform;
-}
-
-.floater {
-  position: absolute;
-  rotate: var(--r, 0deg);
-}
-
-.pop {
-  width: 100%;
-  height: 100%;
-}
-
-.photo {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  overflow: clip;
-  border: 3px solid var(--brown);
-  border-radius: clamp(16px, 2.2vw, 34px);
-  background: var(--cream-deep);
-
-  img {
-    object-fit: cover;
-  }
-}
-
-.photoA {
-  --r: -7deg;
-  top: 15%;
-  left: 3.5%;
-  width: clamp(120px, 15vw, 240px);
-  aspect-ratio: 4 / 3;
-}
-
-.photoB {
-  --r: 8deg;
-  right: 4.5%;
-  bottom: 25%;
-  width: clamp(104px, 12.5vw, 200px);
-  aspect-ratio: 1;
-}
-
-.photoC {
-  --r: 5deg;
-  top: 13%;
-  right: 8%;
-  width: clamp(92px, 10.5vw, 170px);
-  aspect-ratio: 4 / 5;
-}
-
-.pill {
-  @include pill;
-  border: 2.5px solid var(--brown);
-  font-size: clamp(0.8rem, 1.05vw, 1.05rem);
-  letter-spacing: 0.04em;
-}
-
-.pillBrown {
-  background: var(--brown);
-  color: var(--cream);
-}
-
-.pillBlue {
-  background: var(--blue);
-  color: var(--brown);
-}
-
-.pillButter {
-  background: var(--butter);
-  color: var(--brown);
-}
-
-.pillA {
-  --r: -5deg;
-  top: 12.5%;
-  left: 20.5%;
-}
-
-.pillB {
-  --r: 4deg;
-  right: 15%;
-  bottom: 21%;
-}
-
-.pillC {
-  --r: -6deg;
-  bottom: 29%;
-  left: 7%;
-}
-
-.heart {
-  display: block;
-  width: 100%;
-  color: var(--blush);
-}
-
-.heartA {
-  --r: 14deg;
-  top: 30%;
-  right: 3%;
-  width: clamp(22px, 2.4vw, 38px);
-}
-
-.heartB {
-  --r: -12deg;
-  top: 37%;
-  left: 12%;
-  width: clamp(18px, 1.9vw, 30px);
-}
-
-.heartC {
-  --r: 10deg;
-  bottom: 33%;
-  right: 27%;
-  width: clamp(14px, 1.5vw, 24px);
-}
-
-.drift1 {
-  animation: drift 6s ease-in-out infinite alternate;
-}
-
-.drift2 {
-  animation: drift 7.4s ease-in-out -2s infinite alternate-reverse;
-}
-
-.drift3 {
-  animation: drift 5.2s ease-in-out -1s infinite alternate;
-}
-
-@include mobile {
-  .photoA {
-    top: 12.5%;
-    left: -5%;
-    width: 31vw;
-  }
-
-  .photoC {
-    top: 11%;
-    right: -4%;
-    width: 25vw;
-  }
-
-  .photoB {
-    right: 3%;
-    bottom: 17.5%;
-    width: 24vw;
-  }
-
-  .pillA {
-    top: auto;
-    bottom: 19.5%;
-    left: 5%;
-  }
-
-  .pillB,
-  .pillC,
-  .heartC {
-    display: none;
-  }
-
-  .heartA {
-    top: 27%;
-    right: 8%;
-  }
-
-  .heartB {
-    top: 28%;
-    left: 6%;
   }
 }
 
@@ -345,7 +165,9 @@
 .track {
   display: flex;
   align-items: center;
-  font-size: clamp(3.6rem, 10.5vw, 10.5rem);
+  // Algo más chico que al principio (y según el alto en pantallas bajas):
+  // deja espacio para los stickers alrededor del logo.
+  font-size: clamp(3.4rem, min(8vw, 12vh), 8.5rem);
   will-change: transform;
 
   &:nth-of-type(2) {
@@ -373,14 +195,5 @@
   }
   to {
     transform: translateY(-2.5%) rotate(1.5deg);
-  }
-}
-
-@keyframes drift {
-  from {
-    transform: translate3d(0, 6px, 0) rotate(-1.5deg);
-  }
-  to {
-    transform: translate3d(0, -8px, 0) rotate(1.5deg);
   }
 }

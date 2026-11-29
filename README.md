@@ -16,15 +16,14 @@ Otros comandos: `npm run build` (versión de producción), `npm run start` (serv
 
 ## Antes de publicar
 
-Completa los datos de contacto en [`src/data/site.ts`](src/data/site.ts):
+Los datos del negocio están en [`src/data/site.ts`](src/data/site.ts):
 
-| Campo | Qué poner |
+| Campo | Qué es |
 | --- | --- |
-| `whatsapp` | Número con código de país, solo dígitos (ej. `59170000000`) |
-| `instagram` | Usuario sin `@` |
-| `mapsUrl` | Enlace de «Compartir» de Google Maps del local |
+| `whatsapp` | Número para pedidos, con código de país y solo dígitos (`59178982892`). Todos los botones de pedido abren WhatsApp con un mensaje listo; el número no se muestra en la página |
+| `area` | Ciudad de entrega. No se muestra ninguna dirección porque no hay local: todo es a pedido |
+| `instagram` | Usuario sin `@`. Si está vacío, no aparece |
 
-Mientras estén vacíos, los botones de pedido llevan a la sección «Visítanos» y los enlaces a redes no aparecen.
 Al publicar, define también la variable `NEXT_PUBLIC_SITE_URL` con el dominio final.
 
 Las fotos salen del manual de identidad y viven en [`src/assets/images`](src/assets/images).
@@ -34,7 +33,7 @@ Para cambiarlas basta reemplazar el archivo conservando el nombre.
 
 | Qué | Dónde |
 | --- | --- |
-| Horario, dirección, contacto | `src/data/site.ts` |
+| Horario, WhatsApp, ciudad de entrega | `src/data/site.ts` |
 | Productos (nombre, texto, foto) | `src/data/products.ts` |
 | Colores y tipografías de marca | `src/app/globals.scss` y `src/app/layout.tsx` |
 | Conejo y logotipo (vectores del manual) | `src/components/brand/` |
@@ -51,21 +50,25 @@ Para cambiarlas basta reemplazar el archivo conservando el nombre.
 ## Animaciones
 
 Librerías: [Motion](https://motion.dev), [GSAP](https://gsap.com) (con ScrollTrigger) y [Lenis](https://lenis.darkroom.engineering) para el scroll suave.
+Los stickers de la cafetería que rodean el logo son dibujos SVG hechos en código (`src/components/Hero/stickers/`):
+`art.tsx` tiene cada dibujo, `HeroStickers.tsx` decide cuáles se muestran y en qué orden caen, y
+`stickers.module.scss` guarda la posición de cada uno en escritorio, tablet y celular.
 Los efectos siguen las técnicas de los tutoriales de [Olivier Larose](https://blog.olivierlarose.com/tutorials):
 
 | Sección | Efecto |
 | --- | --- |
 | Carga | Palabras que cambian y cortina con borde curvo |
 | Encabezado | Botón de menú magnético y menú lateral con curva |
-| Inicio | Logo letra por letra, flotantes con parallax de cursor, texto deslizante infinito |
-| Concepto | Texto que se enciende letra por letra con el scroll |
+| Inicio | Logo letra por letra al centro, rodeado de stickers de la cafetería (faroles, shisa, gato de la suerte, mesita de té…): primero aparecen las siluetas y luego cada sticker cae en su lugar; siguen al cursor y se levantan al pasar por encima; texto deslizante infinito |
+| Concepto | Sección fija estilo Phin Phin: el meron pan se marca, crece y se dora con el scroll, con pasos tipo sticker y temporizador |
+| Valores | Cartas en abanico: al tocar una, viaja al centro, crece y se da vuelta con su foto |
 | Proverbio | Máscara que sigue al cursor (la «lente» que traduce) |
 | Del horno a tus manos | Zoom parallax |
 | Productos | Tarjetas apiladas (cards parallax) |
 | Itadakimasu | Texto sobre un trazo SVG |
-| Galería | Columnas con parallax suave |
+| Galería | Columnas con parallax suave, con fotos de productos y cuadros de marca con el conejo |
 | Fidelidad | Tarjeta 3D que se sella con el scroll |
-| Visítanos | Líneas elásticas, parallax de imagen, borde curvo |
+| Pedidos | Líneas elásticas, chat de ejemplo cuyos mensajes aparecen uno a uno, borde curvo |
 | Pie | Pie fijo que se descubre al final |
 
 Con «reducir movimiento» activado en el sistema se desactivan el scroll suave, el texto deslizante y los desplazamientos.

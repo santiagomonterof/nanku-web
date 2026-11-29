@@ -13,7 +13,7 @@ const toMinutes = (time: string) => {
   return hours * 60 + minutes;
 };
 
-/** Estado del local según la hora actual en su zona horaria: "open|texto" o "closed|texto". */
+/** ¿Se están recibiendo pedidos ahora? Según la hora del negocio: "open|texto" o "closed|texto". */
 function getStatus(): string {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: site.hours.timeZone,
@@ -31,19 +31,19 @@ function getStatus(): string {
   const days: readonly number[] = site.hours.days;
 
   if (days.includes(day) && now >= open && now < close) {
-    return `open|Abierto ahora · hasta las ${site.hours.close}`;
+    return `open|Recibimos pedidos ahora · hasta las ${site.hours.close}`;
   }
   if (days.includes(day) && now < open) {
-    return `closed|Abrimos hoy a las ${site.hours.open}`;
+    return `closed|Recibimos pedidos hoy desde las ${site.hours.open}`;
   }
   for (let offset = 1; offset <= 7; offset++) {
     const next = (day + offset) % 7;
     if (days.includes(next)) {
       const when = offset === 1 ? "mañana" : `el ${DAY_NAMES[next]}`;
-      return `closed|Abrimos ${when} a las ${site.hours.open}`;
+      return `closed|Recibimos pedidos ${when} desde las ${site.hours.open}`;
     }
   }
-  return "closed|Cerrado por ahora";
+  return "closed|Pedidos en pausa por ahora";
 }
 
 function subscribe(onChange: () => void) {
@@ -58,7 +58,7 @@ function subscribe(onChange: () => void) {
 // En el servidor no se conoce la hora del visitante: se muestra el horario fijo.
 const getServerStatus = () => "";
 
-/** Indicador "Abierto ahora / Abrimos…" que se actualiza solo. */
+/** Indicador "Recibimos pedidos ahora / desde…" que se actualiza solo. */
 export default function OpenStatus({ className }: { className?: string }) {
   const status = useSyncExternalStore(subscribe, getStatus, getServerStatus);
   const [state, label] = status ? status.split("|") : ["", `${site.hours.label} · ${site.hours.open} a ${site.hours.close}`];

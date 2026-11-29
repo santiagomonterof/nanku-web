@@ -106,19 +106,6 @@ $footer-h: min(100vh, 880px);
   }
 }
 
-.soft {
-  color: rgba(243, 239, 225, 0.66);
-}
-
-.inlineLink {
-  margin-top: 8px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--blush);
-}
-
 @include hover {
   .column a:hover {
     color: var(--blush);
@@ -153,17 +140,6 @@ $footer-h: min(100vh, 880px);
   border-top: 2px solid rgba(243, 239, 225, 0.22);
   font-size: 0.875rem;
   color: rgba(243, 239, 225, 0.78);
-}
-
-.made {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-}
-
-.madeHeart {
-  width: 0.95em;
-  color: var(--blush);
 }
 
 .toTop {
@@ -203,7 +179,7 @@ $footer-h: min(100vh, 880px);
     width: 54px;
   }
 
-  // En dos líneas ("¡Te / esperamos!") para que entre en pantallas angostas.
+  // En dos líneas ("¡Haz tu / pedido!") para que entre en pantallas angostas.
   .headline {
     font-size: clamp(1.9rem, 9.2vw, 2.7rem);
   }
@@ -224,10 +200,6 @@ $footer-h: min(100vh, 880px);
   .bottom {
     flex-wrap: wrap;
     font-size: 0.8rem;
-  }
-
-  .made {
-    display: none;
   }
 }
 

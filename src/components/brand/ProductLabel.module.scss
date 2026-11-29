@@ -1,0 +1,65 @@
+@use "../../styles/mixins" as *;
+
+// Todo se mide como porcentaje del ancho de la etiqueta (--u = 1 %), así basta
+// con cambiar --label-width para agrandarla o achicarla sin deformarla.
+// Por defecto ocupa el 50 % del contenedor (que necesita container-type: inline-size).
+.label {
+  --u: calc(var(--label-width, 50cqi) / 100);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 1.6);
+  width: calc(var(--u) * 100);
+  aspect-ratio: 1.75;
+  padding: 0 calc(var(--u) * 7);
+  border-radius: 50%;
+  background: #fbf8ef;
+  color: var(--brown);
+  // Sombra suave de papel pegado, más un borde casi invisible.
+  box-shadow:
+    0 calc(var(--u) * 2.5) calc(var(--u) * 5.7) rgba(35, 20, 12, 0.38),
+    inset 0 0 0 calc(var(--u) * 0.7) rgba(79, 49, 39, 0.1);
+  text-align: center;
+}
+
+.ja {
+  font-family: var(--font-ja);
+  font-size: calc(var(--u) * 5.9);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.name {
+  font-size: calc(var(--u) * 14.3);
+  white-space: nowrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2.1);
+  margin-top: calc(var(--u) * 1.1);
+}
+
+.bunny {
+  width: calc(var(--u) * 17);
+}
+
+.lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 0.9);
+}
+
+.wordmark {
+  width: calc(var(--u) * 28.6);
+}
+
+.kana {
+  display: block;
+  width: calc(var(--u) * 19.6);
+  height: auto;
+}

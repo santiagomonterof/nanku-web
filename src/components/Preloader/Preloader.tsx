@@ -13,7 +13,7 @@ const words: Array<{ text: string; lang: "ja" | "es" }> = [
   { text: "メロンパン", lang: "ja" },
   { text: "サーターアンダギー", lang: "ja" },
   { text: "かりんとう", lang: "ja" },
-  { text: "なんくるないさ", lang: "ja" },
+  { text: "なんくる-ないさ-", lang: "ja" },
 ];
 
 const EASE = [0.76, 0, 0.24, 1] as const;

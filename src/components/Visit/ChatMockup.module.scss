@@ -1,0 +1,122 @@
+@use "../../styles/mixins" as *;
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 380px);
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+  overflow: hidden;
+  overflow: clip;
+  border: 3px solid var(--brown);
+  border-radius: clamp(28px, 3vw, 40px);
+  background: var(--cream);
+  box-shadow: 6px 8px 0 var(--brown);
+
+  // En tablet y celular, más bajito: sin tanto espacio vacío sobre los mensajes.
+  @include tablet {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 18px 14px;
+  background: var(--brown);
+  color: var(--cream);
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+
+.online {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 14px;
+  background-color: var(--blue);
+  // Puntitos de fondo, como el papel de un chat.
+  background-image: radial-gradient(rgba(79, 49, 39, 0.08) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+
+.bubble {
+  max-width: 82%;
+  padding: 10px 14px;
+  border: 2px solid var(--brown);
+  border-radius: 18px;
+  font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--brown);
+}
+
+.me {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: var(--butter);
+  transform-origin: 100% 100%;
+}
+
+.shop {
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  background: #fffdf6;
+  transform-origin: 0 100%;
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 16px;
+  border-top: 2px solid var(--line);
+}
+
+.input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 2px solid var(--brown);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.send {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--brown);
+  color: var(--cream);
+}

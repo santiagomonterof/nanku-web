@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import { motion, useScroll, useTransform, type Variants } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,10 +11,7 @@ import { kana } from "@/components/brand/paths";
 import StickerText from "@/components/common/StickerText";
 import { useAppState } from "@/components/providers/AppState";
 import { site } from "@/data/site";
-import { cx } from "@/lib/cx";
-import meronpan from "@/assets/images/meronpan.jpg";
-import sataAndagi from "@/assets/images/sata-andagi.jpg";
-import meronpanRack from "@/assets/images/meronpan-rack.jpg";
+import HeroStickers from "./stickers/HeroStickers";
 import styles from "./Hero.module.scss";
 
 const pop: Variants = {
@@ -66,15 +62,13 @@ export default function Hero() {
   const firstText = useRef<HTMLDivElement>(null);
   const secondText = useRef<HTMLDivElement>(null);
   const planeNear = useRef<HTMLDivElement>(null);
-  const planeMid = useRef<HTMLDivElement>(null);
   const planeFar = useRef<HTMLDivElement>(null);
 
-  // Parallax al hacer scroll: el logo baja más lento, los flotantes suben.
+  // Parallax al hacer scroll: el logo baja más lento, los stickers suben.
   const { scrollYProgress } = useScroll({ target: hero, offset: ["start start", "end start"] });
   const lockupY = useTransform(scrollYProgress, [0, 1], ["0vh", "20vh"]);
-  const nearY = useTransform(scrollYProgress, [0, 1], ["0vh", "-22vh"]);
-  const midY = useTransform(scrollYProgress, [0, 1], ["0vh", "-12vh"]);
-  const farY = useTransform(scrollYProgress, [0, 1], ["0vh", "-5vh"]);
+  const nearY = useTransform(scrollYProgress, [0, 1], ["0vh", "-16vh"]);
+  const farY = useTransform(scrollYProgress, [0, 1], ["0vh", "-7vh"]);
 
   // Texto deslizante infinito que cambia de sentido según la dirección del scroll.
   useEffect(() => {
@@ -121,7 +115,7 @@ export default function Hero() {
     };
   }, []);
 
-  // Los flotantes siguen al cursor en tres planos de profundidad.
+  // Los stickers siguen al cursor en dos planos de profundidad.
   useEffect(() => {
     const el = hero.current;
     if (!el) return;
@@ -129,8 +123,7 @@ export default function Hero() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const planes: Array<[HTMLDivElement | null, number]> = [
-      [planeNear.current, 44],
-      [planeMid.current, 24],
+      [planeNear.current, 26],
       [planeFar.current, 11],
     ];
     const target = { x: 0, y: 0 };
@@ -166,83 +159,9 @@ export default function Hero() {
         {site.name} — {site.tagline}
       </h1>
 
-      {/* ── Flotantes ───────────────────────────────── */}
-      <div className={styles.floaters} aria-hidden="true">
-        <motion.div className={styles.planeScroll} style={{ y: nearY }}>
-          <div ref={planeNear} className={styles.plane}>
-            <div className={cx(styles.floater, styles.photoA)}>
-              <motion.div className={styles.pop} variants={pop} custom={0.55} initial="hidden" animate={state}>
-                <div className={cx(styles.photo, styles.drift1)}>
-                  <Image src={meronpan} alt="" fill sizes="(max-width: 767px) 32vw, 17vw" placeholder="blur" loading="eager" />
-                </div>
-              </motion.div>
-            </div>
-            <div className={cx(styles.floater, styles.photoB)}>
-              <motion.div className={styles.pop} variants={pop} custom={0.75} initial="hidden" animate={state}>
-                <div className={cx(styles.photo, styles.drift2)}>
-                  <Image src={sataAndagi} alt="" fill sizes="(max-width: 767px) 28vw, 14vw" placeholder="blur" loading="eager" />
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div className={styles.planeScroll} style={{ y: midY }}>
-          <div ref={planeMid} className={styles.plane}>
-            <div className={cx(styles.floater, styles.photoC)}>
-              <motion.div className={styles.pop} variants={pop} custom={0.65} initial="hidden" animate={state}>
-                <div className={cx(styles.photo, styles.drift3)}>
-                  <Image src={meronpanRack} alt="" fill sizes="(max-width: 767px) 26vw, 12vw" placeholder="blur" loading="eager" />
-                </div>
-              </motion.div>
-            </div>
-            <div className={cx(styles.floater, styles.pillA)}>
-              <motion.div className={styles.pop} variants={pop} custom={0.9} initial="hidden" animate={state}>
-                <span className={cx(styles.pill, styles.pillBrown, styles.drift2)} lang="ja">
-                  メロンパン
-                </span>
-              </motion.div>
-            </div>
-            <div className={cx(styles.floater, styles.heartA)}>
-              <motion.div className={styles.pop} variants={pop} custom={1} initial="hidden" animate={state}>
-                <Heart className={cx(styles.heart, styles.drift1)} />
-              </motion.div>
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div className={styles.planeScroll} style={{ y: farY }}>
-          <div ref={planeFar} className={styles.plane}>
-            <div className={cx(styles.floater, styles.pillB)}>
-              <motion.div className={styles.pop} variants={pop} custom={0.95} initial="hidden" animate={state}>
-                <span className={cx(styles.pill, styles.pillBlue, styles.drift3)} lang="ja">
-                  サーターアンダギー
-                </span>
-              </motion.div>
-            </div>
-            <div className={cx(styles.floater, styles.pillC)}>
-              <motion.div className={styles.pop} variants={pop} custom={1.05} initial="hidden" animate={state}>
-                <span className={cx(styles.pill, styles.pillButter, styles.drift1)} lang="ja">
-                  かりんとう
-                </span>
-              </motion.div>
-            </div>
-            <div className={cx(styles.floater, styles.heartB)}>
-              <motion.div className={styles.pop} variants={pop} custom={1.1} initial="hidden" animate={state}>
-                <Heart className={cx(styles.heart, styles.drift2)} />
-              </motion.div>
-            </div>
-            <div className={cx(styles.floater, styles.heartC)}>
-              <motion.div className={styles.pop} variants={pop} custom={1.15} initial="hidden" animate={state}>
-                <Heart className={cx(styles.heart, styles.drift3)} />
-              </motion.div>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* ── Logo ────────────────────────────────────── */}
+      {/* ── Logo, con los stickers de la cafetería alrededor ── */}
       <div className={styles.center}>
+        <HeroStickers state={state} nearRef={planeNear} farRef={planeFar} nearY={nearY} farY={farY} />
         <motion.div className={styles.lockup} style={{ y: lockupY }}>
           <motion.div
             className={styles.bunny}
@@ -276,7 +195,7 @@ export default function Hero() {
         </motion.div>
 
         {/* <motion.p className={styles.tagline} variants={rise} custom={1.05} initial="hidden" animate={state}>
-          <strong>{site.tagline}.</strong> Hechos a mano y horneados con calma, porque lo bueno toma su tiempo.
+          <strong>{site.tagline}.</strong> Hechos a mano y a pedido, porque lo bueno toma su tiempo.
         </motion.p> */}
       </div>
 

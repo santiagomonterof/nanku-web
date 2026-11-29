@@ -15,7 +15,7 @@ import { site } from "@/data/site";
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-// Datos estructurados para buscadores: solo lo que consta en el manual de identidad.
+// Datos estructurados para buscadores.
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Bakery",
@@ -23,10 +23,9 @@ const jsonLd = {
   alternateName: site.nameJa,
   description: site.description,
   servesCuisine: "Japonesa",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: `${site.address.line1}. ${site.address.line2}`,
-  },
+  // Sin local: solo la ciudad donde se entrega y el teléfono para pedidos.
+  areaServed: site.area,
+  telephone: `+${site.whatsapp}`,
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: site.hours.days.map((day) => DAY_NAMES[day]),
