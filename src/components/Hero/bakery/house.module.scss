@@ -1,0 +1,43 @@
+// Casa de madera: la pared de tablas (hinoki claro), los pilares y el piso.
+
+.wall {
+  fill: #e9cfa5;
+}
+
+.pillar {
+  fill: #d3a26c;
+}
+
+.floorTop {
+  fill: #ddb27b;
+}
+
+.floorFront {
+  fill: #bf8a55;
+}
+
+.knot {
+  fill: #dfbf8d;
+  stroke: var(--brown);
+  stroke-opacity: 0.16;
+}
+
+// Juntas entre tablas y bordes de pilares y piso.
+.seam {
+  fill: none;
+  stroke: var(--brown);
+  stroke-opacity: 0.16;
+}
+
+// Vetas de la madera.
+.grain {
+  fill: none;
+  stroke: var(--brown);
+  stroke-opacity: 0.07;
+  stroke-linecap: round;
+}
+
+// Sombra suave que deja el tejado sobre la pared.
+.eaveShadow {
+  stop-color: var(--brown);
+}

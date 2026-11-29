@@ -1,0 +1,88 @@
+@use "../../styles/mixins" as *;
+
+// La casa del inicio: ocupa el espacio entre el menú y el texto deslizante,
+// alineada con los márgenes del encabezado. Adentro, la panadería de stickers.
+// La cortina ocupa el mismo lugar, pero por encima del logo.
+.frame,
+.curtain {
+  position: absolute;
+  inset: 0.6vh var(--gutter) clamp(12px, 2.2vh, 26px);
+  pointer-events: none;
+}
+
+.curtain {
+  z-index: 2;
+}
+
+.house,
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+// La pared de madera, apenas despegada del papel.
+.house {
+  filter: drop-shadow(0 10px 22px rgba(79, 49, 39, 0.14));
+}
+
+// ── Capas de cada sticker ─────────────────────
+// El mismo dibujo se pinta tres veces; cada capa cambia los colores con variables
+// (ver bakery/stickers.module.scss).
+
+%layer {
+  stroke: var(--k, var(--brown));
+  stroke-width: var(--sw, 2.2px);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+// Silueta del troquel: relleno y línea gruesa del mismo color.
+%silhouette {
+  --sw: 10px;
+  --swl: 10px;
+  --so: 1;
+}
+
+.art {
+  @extend %layer;
+}
+
+// Troquel blanco alrededor del dibujo.
+.cut {
+  @extend %layer;
+  @extend %silhouette;
+  --p: #fff;
+  --k: #fff;
+}
+
+// Sombra del sticker sobre la pared.
+.shadow {
+  @extend %layer;
+  @extend %silhouette;
+  --p: var(--brown);
+  --k: var(--brown);
+  opacity: 0.13;
+  transform: translate(1.5px, 3px);
+  transition: transform 0.35s var(--ease-out);
+}
+
+// Solo lo comestible responde al cursor: se despega apenas, como para agarrarlo.
+.peel {
+  pointer-events: visiblePainted;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s var(--ease-bounce);
+
+  @include hover {
+    &:hover {
+      transform: translateY(-4px) rotate(-3deg) scale(1.04);
+
+      .shadow {
+        transform: translate(3px, 8px);
+      }
+    }
+  }
+}

@@ -50,16 +50,17 @@ Para cambiarlas basta reemplazar el archivo conservando el nombre.
 ## Animaciones
 
 Librerías: [Motion](https://motion.dev), [GSAP](https://gsap.com) (con ScrollTrigger) y [Lenis](https://lenis.darkroom.engineering) para el scroll suave.
-El cielo del inicio es un shader WebGL propio, sin librerías (`src/components/Hero/HeroSky.tsx`): sus colores son las
-constantes `CREAM`, `BLUE`, `SKY`, `BUTTER` y `BLUSH`. Los pétalos de sakura son un canvas 2D (`Petals.tsx`) y el
-paisaje de Okinawa (mar, palmeras, hibiscos y shisa) son dibujos SVG en `src/components/Hero/decor/`.
+Los stickers del inicio son SVG propios en `src/components/Hero/bakery/`: los dibujos y sus colores en `stickers.tsx`
+y `stickers.module.scss` (los comestibles llevan `edible: true`), la casa de madera en `house.tsx`, el noren de la
+entrada y sus tiempos en `curtain.tsx`, y dónde va cada sticker en `layout.ts` (columnas a los costados del logo en
+escritorio, franjas arriba y abajo en celular).
 Los efectos siguen las técnicas de los tutoriales de [Olivier Larose](https://blog.olivierlarose.com/tutorials):
 
 | Sección | Efecto |
 | --- | --- |
 | Carga | Palabras que cambian y cortina con borde curvo |
 | Encabezado | Botón de menú magnético y menú lateral con curva |
-| Inicio | Cielo de acuarela que fluye y se abre en círculo (shader WebGL, el cursor lo empuja como pintura), paisaje de Okinawa en tres planos con parallax (mar turquesa con islas, castillo rojo al estilo Shuri y una sabani al fondo; palmeras a los costados; ramas de hibisco arriba y una pareja de shisa que sube con rebote), pétalos que esquivan el cursor, logo letra por letra con leve inclinación 3D y texto deslizante infinito; al bajar, el inicio queda fijo y se aleja como una tarjeta mientras la siguiente sección sube (transición en perspectiva) |
+| Inicio | Panadería japonesa de stickers: una casa de madera (tablas, pilares y piso) con tejado de tejas, noren, farol, letrero, estante y vitrina con los panes. Al salir el preloader se ve la fachada con un noren índigo cerrado (el conejo de la marca como emblema); sus paños se abren hacia los costados con un leve balanceo y, al abrirse el centro, aparecen el conejo y el logo letra por letra, con leve inclinación 3D hacia el cursor. Solo lo comestible se levanta al pasar el cursor y se sacude al tocarlo. Abajo, texto deslizante infinito con los productos |
 | Concepto | Sección fija estilo Phin Phin: el meron pan se marca, crece y se dora con el scroll, con pasos tipo sticker y temporizador |
 | Valores | Cartas en abanico: al tocar una, viaja al centro, crece y se da vuelta con su foto |
 | Proverbio | Máscara que sigue al cursor (la «lente» que traduce) |

@@ -1,0 +1,60 @@
+// Pinturas de los stickers de la panadería.
+// La sombra y el troquel blanco redefinen --p (relleno) y --k (línea):
+// así el mismo dibujo sirve para las tres capas del sticker.
+
+$paints: (
+  // Marca
+  "ink": var(--brown),
+  "cream": var(--cream),
+  "butter": var(--butter),
+  "blush": var(--blush),
+  "blue": var(--blue),
+  "paper": #fffaf0,
+  // Colores tradicionales japoneses, suavizados para que convivan con los pasteles:
+  // ai (índigo), shu (bermellón), madera de hinoki, tejas ibushi, matcha y yamabuki.
+  "indigo": #4f6b9e,
+  "shu": #e9785f,
+  "wood": #e7c296,
+  "woodDark": #c39159,
+  "woodBack": #f6e5c6,
+  "tile": #97a4b9,
+  "tileLight": #c7d1df,
+  "green": #a7c383,
+  "gold": #efc65f,
+  // Panes
+  "crust": #f4cf7a,
+  "fried": #d99a58,
+  "kokuto": #8f5c3b,
+  // Vidrio y acero de las bandejas
+  "glass": #e8f2fb,
+  "steel": #dfe4ea,
+);
+
+@each $name, $color in $paints {
+  .#{$name} {
+    fill: var(--p, #{$color});
+  }
+}
+
+// Trazos finos de detalle (vetas, costuras, pliegues).
+.line {
+  fill: none;
+  stroke-width: var(--swl, 1.4px);
+}
+
+.soft {
+  stroke-opacity: var(--so, 0.45);
+}
+
+// Formas sin contorno (brillos, manchas).
+.flat {
+  stroke: none;
+}
+
+.ja {
+  font-family: var(--font-ja);
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  stroke: none;
+}

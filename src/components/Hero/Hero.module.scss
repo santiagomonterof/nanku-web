@@ -1,21 +1,8 @@
 @use "../../styles/mixins" as *;
 
-// ── Contenedor del scroll ─────────────────────
-// Mide dos pantallas pero "devuelve" una con el margen negativo: durante esa
-// pantalla extra el inicio queda fijo y la sección siguiente sube por encima
-// (Concepto ya tiene fondo crema y z-index 2).
-.wrap {
-  position: relative;
-  z-index: 1;
-  height: 200vh;
-  height: 200svh;
-  margin-bottom: -100vh;
-  margin-bottom: -100svh;
-}
-
+// Fondo liso crema; el logo al centro y el texto deslizante abajo.
 .hero {
-  position: sticky;
-  top: 0;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -26,53 +13,6 @@
   overflow: hidden;
   overflow: clip;
   background: var(--cream);
-  isolation: isolate;
-  transform-origin: 50% 40%;
-  will-change: transform;
-}
-
-// ── Capas de fondo ────────────────────────────
-// Si no hay WebGL, queda este degradado quieto con los mismos colores.
-.sky {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  background:
-    radial-gradient(ellipse 45% 40% at 50% 46%, #fbefd0 0%, transparent 70%),
-    radial-gradient(ellipse 60% 55% at 15% 20%, #d8eaf9 0%, transparent 70%),
-    radial-gradient(ellipse 55% 50% at 85% 75%, #f6cfc4 0%, transparent 70%),
-    var(--cream);
-}
-
-// Grano de papel sobre el cielo (textura fija, no cuesta nada animar).
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.31 0 0 0 0 0.19 0 0 0 0 0.15 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.petals {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.shade {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  background: var(--brown);
-  pointer-events: none;
 }
 
 // ── Logo ──────────────────────────────────────
@@ -90,7 +30,6 @@
   pointer-events: none;
 }
 
-// Por encima de la decoración.
 .tilt {
   position: relative;
   z-index: 1;
