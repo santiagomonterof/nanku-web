@@ -4,10 +4,12 @@ import { useId } from "react";
 import { motion, type Variants } from "motion/react";
 
 /*
- * Naturaleza japonesa alrededor del logo:
- *  - ramas de sakura en primer plano, con el trazo café del conejo del manual;
- *  - árboles de sakura pintados suaves, sin contorno (más naturales);
- *  - un paisaje lejano: el monte Fuji, colinas, una pagoda y bruma.
+ * Okinawa alrededor del logo:
+ *  - al fondo, el mar turquesa con islas, un castillo rojo al estilo Shuri y una
+ *    sabani (la barca de vela tradicional);
+ *  - a los costados, palmeras pintadas suaves, sin contorno;
+ *  - en primer plano, ramas de hibisco (akabanaa) y una pareja de shisa, con el
+ *    trazo café del conejo del manual.
  */
 
 export const BR = "#4f3127";
@@ -15,15 +17,7 @@ export const BR = "#4f3127";
 const ink = (width = 4) =>
   ({ stroke: BR, strokeWidth: width, strokeLinejoin: "round", strokeLinecap: "round" }) as const;
 
-// ── Ramas de sakura ────────────────────────────────────────────────────
-
-const PETAL = "M0 0 C-9 -6 -10 -18 -4 -24 L0 -20 L4 -24 C10 -18 9 -6 0 0 Z";
-const PETAL_ANGLES = [0, 72, 144, 216, 288];
-// Redondeados: así el servidor y el navegador generan exactamente el mismo SVG.
-const STAMENS = PETAL_ANGLES.map((a) => {
-  const rad = (a * Math.PI) / 180;
-  return [Math.round(Math.cos(rad) * 900) / 100, Math.round(Math.sin(rad) * 900) / 100] as const;
-});
+const r1 = (n: number) => Math.round(n * 10) / 10;
 
 /** Las flores se abren una tras otra cuando entra la rama. */
 const bloom: Variants = {
@@ -32,235 +26,290 @@ const bloom: Variants = {
     scale: 1,
     opacity: 1,
     rotate: 0,
-    transition: { delay: 1 + i * 0.07, type: "spring", stiffness: 280, damping: 13, opacity: { delay: 1 + i * 0.07, duration: 0.15 } },
+    transition: { delay: 1 + i * 0.12, type: "spring", stiffness: 260, damping: 13, opacity: { delay: 1 + i * 0.12, duration: 0.15 } },
   }),
 };
 
-function Blossom({ x, y, r, turn, i }: { x: number; y: number; r: number; turn: number; i: number }) {
-  const s = r / 24;
+// ── Hibisco ────────────────────────────────────────────────────────────
+
+const PETAL = "M0 0 C-16 -6 -22 -26 -10 -36 C-4 -40 4 -40 10 -36 C22 -26 16 -6 0 0 Z";
+
+/** Flor de hibisco: cinco pétalos anchos, centro oscuro y el estambre largo con polen. */
+function Hibiscus({ x, y, size, turn, color, i }: { x: number; y: number; size: number; turn: number; color: string; i: number }) {
+  const s = size / 40;
+  const stroke = Math.round((2 / s) * 100) / 100;
   return (
     <motion.g variants={bloom} custom={i}>
       <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${s})`}>
-        {PETAL_ANGLES.map((a) => (
-          <path key={a} d={PETAL} transform={`rotate(${a})`} fill="#f9cbd6" stroke={BR} strokeWidth={Math.round((1.8 / s) * 100) / 100} strokeLinejoin="round" />
+        {[0, 72, 144, 216, 288].map((a) => (
+          <path key={a} d={PETAL} transform={`rotate(${a})`} fill={color} stroke={BR} strokeWidth={stroke} strokeLinejoin="round" />
         ))}
-        <circle r={5.5} fill="#ec8fa6" />
-        {STAMENS.map(([sx, sy]) => (
-          <circle key={`${sx}-${sy}`} cx={sx} cy={sy} r={1.6} fill="#c4577a" />
+        {[0, 72, 144, 216, 288].map((a) => (
+          <path key={`v${a}`} d="M0 -6 L0 -26" transform={`rotate(${a})`} stroke="#fff" strokeOpacity={0.35} strokeWidth={2.5} strokeLinecap="round" />
         ))}
+        <circle r={9} fill="#9e1f3a" />
+        <path d="M0 0 L22 -30" stroke="#f3d27a" strokeWidth={3.5} strokeLinecap="round" />
+        <circle cx={22} cy={-30} r={3} fill="#e23d4d" />
+        <circle cx={18} cy={-25} r={2.2} fill="#f6c94c" />
+        <circle cx={14} cy={-19} r={2.2} fill="#f6c94c" />
       </g>
     </motion.g>
   );
 }
 
-const BLOSSOMS: Array<[number, number, number, number]> = [
-  [178, 12, 21, 10],
-  [100, 12, 17, 40],
-  [150, 42, 18, -20],
-  [252, 156, 19, 25],
-  [229, 128, 14, 60],
-  [298, 110, 20, -5],
-  [346, 122, 15, 30],
-  [44, 40, 15, 15],
-  [202, 74, 17, -35],
-  [128, 62, 13, 50],
+const LEAF = "M0 0 C10 -11 32 -12 46 0 C32 12 10 11 0 0 Z";
+
+function Leaf({ x, y, turn, size }: { x: number; y: number; turn: number; size: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${size})`}>
+      <path d={LEAF} fill="#6fae7e" stroke={BR} strokeWidth={2.5 / size} strokeLinejoin="round" />
+      <path d="M4 0 H40" stroke="#4f8a5e" strokeWidth={2 / size} strokeLinecap="round" />
+    </g>
+  );
+}
+
+const LEAVES: Array<[number, number, number, number]> = [
+  [60, 40, -32, 1],
+  [118, 52, 38, 1.1],
+  [150, 62, -58, 0.95],
+  [214, 88, 34, 1.05],
+  [252, 98, -36, 0.9],
+  [312, 112, 26, 0.85],
+  [32, 46, 50, 0.8],
 ];
 
 /**
- * Rama de sakura que entra desde el borde izquierdo (se espeja para el derecho).
- * El punto de agarre está en (0, 40) de su dibujo de 360 × 200.
+ * Rama de hibisco que entra desde el borde izquierdo (se espeja para el derecho).
+ * El punto de agarre está en (0, 40) de su dibujo de 380 × 180.
  */
-export function SakuraBranch() {
+export function HibiscusBranch() {
   return (
     <g>
       <path
-        d="M-12 30 C60 28 130 46 200 80 C250 104 300 118 352 124 C300 129 250 119 196 97 C130 67 60 57 -12 58 Z"
-        fill="#7a4b30"
+        d="M-12 34 C60 34 130 50 200 78 C250 98 300 110 352 116 C300 121 250 112 196 92 C130 66 60 52 -12 50 Z"
+        fill="#6b5a3a"
         {...ink(3)}
       />
-      <path d="M116 54 C128 32 150 16 178 8 C156 22 140 36 128 60 Z" fill="#7a4b30" {...ink(2.5)} />
-      <path d="M206 90 C214 118 230 140 254 156 C228 147 212 127 197 96 Z" fill="#7a4b30" {...ink(2.5)} />
-      <path d="M56 44 C64 26 80 14 100 8 C86 20 74 32 66 47 Z" fill="#7a4b30" {...ink(2.5)} />
-      {/* Brotes */}
-      <g fill="#f3a9bb" {...ink(1.6)}>
-        <ellipse cx={318} cy={104} rx={5} ry={7} transform="rotate(-30 318 104)" />
-        <ellipse cx={168} cy={30} rx={4.5} ry={6.5} transform="rotate(20 168 30)" />
-        <ellipse cx={240} cy={146} rx={4.5} ry={6.5} transform="rotate(50 240 146)" />
-      </g>
-      {BLOSSOMS.map(([x, y, r, turn], i) => (
-        <Blossom key={`${x}-${y}`} x={x} y={y} r={r} turn={turn} i={i} />
+      {LEAVES.map(([x, y, turn, size]) => (
+        <Leaf key={`${x}-${y}`} x={x} y={y} turn={turn} size={size} />
       ))}
+      {/* Pimpollo */}
+      <g transform="translate(338 106) rotate(-20)">
+        <path d="M0 0 C-6 -10 -4 -22 4 -26 C10 -20 10 -8 0 0 Z" fill="#e8505b" {...ink(2)} />
+        <path d="M-4 -2 C-2 4 4 4 6 -2" fill="#6fae7e" {...ink(2)} />
+      </g>
+      <Hibiscus x={182} y={44} size={34} turn={-12} color="#e8505b" i={0} />
+      <Hibiscus x={292} y={94} size={28} turn={24} color="#f2707f" i={1} />
+      <Hibiscus x={86} y={72} size={24} turn={-40} color="#ee5f86" i={2} />
     </g>
   );
 }
 
-// ── Árboles de sakura (pintados) ───────────────────────────────────────
+// ── Palmeras (pintadas) ────────────────────────────────────────────────
 
-/** Generador con semilla: el mismo dibujo en el servidor y en el navegador. */
-function seeded(seed: number) {
-  let s = seed;
-  return () => {
-    s = (s * 16807) % 2147483647;
-    return (s - 1) / 2147483646;
-  };
-}
-
-const r1 = (n: number) => Math.round(n * 10) / 10;
-
-/** Rosas de la copa, de la sombra a la luz. */
-const CANOPY = ["#e48ca5", "#efa8bb", "#f7c6d3", "#fde3ea"];
-
-/** Grupos de flores de la copa: centro, dispersión, cantidad y radio base (dibujo de 220 × 800). */
-const CLUSTERS: Array<[number, number, number, number, number]> = [
-  [118, 78, 66, 12, 36],
-  [168, 146, 36, 7, 28],
-  [54, 150, 42, 7, 30],
-  [104, 206, 48, 7, 30],
-  [150, 290, 36, 7, 27],
-  [42, 256, 30, 6, 25],
-  [96, 372, 38, 6, 25],
-  [140, 468, 30, 6, 23],
-  [38, 432, 26, 5, 21],
-];
-
-function canopy(seed: number) {
-  const rand = seeded(seed);
-  const blobs: Array<{ x: number; y: number; r: number; shade: number }> = [];
-  for (const [cx, cy, spread, count, base] of CLUSTERS) {
-    for (let i = 0; i < count; i++) {
-      const r = base * (0.7 + rand() * 0.6);
-      // Nunca pasa del borde derecho del dibujo (x = 214): así no llega al logo.
-      const x = Math.min(cx + (rand() - 0.5) * 2 * spread, 214 - r);
-      const y = cy + (rand() - 0.5) * spread * 1.2;
-      // Abajo y a la derecha, más sombra; arriba a la izquierda, más luz.
-      const light = (cy - y) / spread + (cx - x) / (spread * 2) + rand() * 0.8;
-      const shade = light > 0.75 ? 2 : light > 0.05 ? 1 : 0;
-      blobs.push({ x: r1(x), y: r1(y), r: r1(r), shade });
-    }
+/** Una hoja de palmera: nervio que se curva hacia abajo y folíolos a los lados. */
+function frond(length: number, droop: number) {
+  const points: Array<[number, number]> = [];
+  for (let t = 0; t <= 1.001; t += 0.1) {
+    points.push([r1(length * t), r1(droop * t * t)]);
   }
-  blobs.sort((a, b) => a.shade - b.shade);
-  const sparkles = CLUSTERS.flatMap(([cx, cy, spread]) =>
-    Array.from({ length: 4 }, () => ({ x: r1(Math.min(cx + (rand() - 0.5) * spread * 1.6, 208)), y: r1(cy + (rand() - 0.6) * spread), r: r1(2 + rand() * 2.5) })),
-  );
-  return { blobs, sparkles };
+  const spine = `M0 0 Q${r1(length * 0.55)} ${r1(-droop * 0.25)} ${r1(length)} ${r1(droop)}`;
+  const leaflets: string[] = [];
+  for (let k = 1; k < points.length - 1; k++) {
+    const [px, py] = points[k];
+    const reach = r1(26 * (1 - k / points.length) + 8);
+    leaflets.push(`M${px} ${py} l${r1(-reach * 0.45)} ${r1(-reach)} M${px} ${py} l${r1(-reach * 0.45)} ${r1(reach)}`);
+  }
+  return { spine, leaflets: leaflets.join(" ") };
 }
 
-const TREE_LEFT = canopy(11);
-const TREE_RIGHT = canopy(29);
+/** Hojas de la copa: ángulo y largo (las de la derecha, más cortas: no pasan de x = 214). */
+const FRONDS: Array<[number, number, number]> = [
+  [-168, 112, 34],
+  [-140, 104, 40],
+  [-112, 86, 30],
+  [-84, 78, 24],
+  [-52, 82, 30],
+  [-22, 84, 36],
+  [8, 78, 42],
+  [34, 70, 40],
+  [150, 96, 46],
+];
+const PALM = FRONDS.map(([turn, length, droop]) => ({ turn, ...frond(length, droop) }));
+const CROWN = { x: 130, y: 170 };
 
-/**
- * Árbol de sakura que sube por el borde izquierdo (dibujo de 220 × 800). La
- * copa nunca pasa de x = 210, así no tapa el logo.
- */
-export function SakuraTree({ variant = "left" }: { variant?: "left" | "right" }) {
-  const { blobs, sparkles } = variant === "left" ? TREE_LEFT : TREE_RIGHT;
+/** Palmera que sube por el borde izquierdo (dibujo de 220 × 800). */
+export function PalmTree() {
   return (
     <g>
-      {/* Tronco y ramas */}
-      <g fill="#6e4a3a">
-        <path d="M40 800 C46 700 58 600 62 500 C66 400 70 300 78 200 C82 150 92 110 110 80 C100 120 96 160 94 210 C90 310 88 410 86 510 C84 610 80 710 78 800 Z" />
-        <path d="M84 520 C104 500 126 484 150 472 C130 490 110 506 88 530 Z" />
-        <path d="M88 330 C110 312 138 296 168 284 C142 304 118 322 92 342 Z" />
-        <path d="M92 200 C120 170 152 146 196 128 C160 152 128 176 96 214 Z" />
-        <path d="M74 270 C58 258 40 250 20 246 C40 256 56 266 72 282 Z" />
+      {/* Tronco con anillos */}
+      <path
+        d="M46 800 C50 650 68 480 94 330 C106 262 116 212 124 172 L138 176 C130 214 122 266 112 336 C88 486 76 652 76 800 Z"
+        fill="#9c7656"
+      />
+      <g stroke="#7a5a40" strokeWidth={3} strokeLinecap="round" opacity={0.75}>
+        {[760, 700, 640, 580, 520, 460, 400, 345, 295, 250, 210].map((y, k) => {
+          const t = k / 10;
+          const cx = 62 + t * 62;
+          return <path key={y} d={`M${r1(cx - 13)} ${y} q13 6 ${26 - t * 6} 0`} fill="none" />;
+        })}
       </g>
-      <path d="M70 780 C72 660 76 560 78 470 M74 380 C76 320 80 260 86 210" fill="none" stroke="#8f6450" strokeWidth={3} strokeLinecap="round" opacity={0.7} />
-      {/* Copa */}
-      {blobs.map((b, i) => (
-        <circle key={i} cx={b.x} cy={b.y} r={b.r} fill={CANOPY[b.shade]} fillOpacity={0.93} />
+      {/* Hojas */}
+      {PALM.map(({ turn, spine, leaflets }) => (
+        <g key={turn} transform={`translate(${CROWN.x} ${CROWN.y}) rotate(${turn})`}>
+          <path d={leaflets} stroke="#5fa678" strokeWidth={5} strokeLinecap="round" fill="none" />
+          <path d={spine} stroke="#3f7d58" strokeWidth={4.5} strokeLinecap="round" fill="none" />
+        </g>
       ))}
-      {sparkles.map((s, i) => (
-        <circle key={`s${i}`} cx={s.x} cy={s.y} r={s.r} fill={CANOPY[3]} />
-      ))}
+      {/* Cocos */}
+      <circle cx={122} cy={184} r={10} fill="#8a6a3c" />
+      <circle cx={138} cy={188} r={10} fill="#7c5e34" />
+      <circle cx={129} cy={198} r={9} fill="#94733f" />
     </g>
   );
 }
 
-// ── Paisaje lejano ─────────────────────────────────────────────────────
+// ── Shisa ──────────────────────────────────────────────────────────────
 
-/** Pagoda de cinco pisos (bermellón), con la base en (x, y). */
-function Pagoda({ x, y }: { x: number; y: number }) {
-  const tiers = [0, 1, 2, 3, 4];
+/**
+ * Shisa sobre su base de piedra de coral, mirando a la derecha. La pareja
+ * tradicional: uno con la boca abierta (espanta lo malo) y otro cerrada
+ * (guarda lo bueno). Dibujo de 140 × 165, con la base en y = 0.
+ */
+export function Shisa({ open = false }: { open?: boolean }) {
+  const mane: Array<[number, number]> = [100, 135, 170, 205, 240, 275, 310].map((deg) => {
+    const rad = (deg * Math.PI) / 180;
+    return [r1(12 + 19 * Math.cos(rad)), r1(-44 + 19 * Math.sin(rad))];
+  });
   return (
-    <g opacity={0.85}>
-      <line x1={x} y1={y - 120} x2={x} y2={y - 98} stroke="#7a4b3e" strokeWidth={2.5} />
-      {tiers.map((i) => {
-        const w = 64 - i * 9;
-        const top = y - 16 - i * 19;
-        return (
-          <g key={i}>
-            <rect x={x - w * 0.28} y={top} width={w * 0.56} height={14} fill="#c8644f" />
-            <path d={`M${x - w / 2} ${top} Q${x} ${top - 9} ${x + w / 2} ${top} L${x + w / 2 - 5} ${top + 4} L${x - w / 2 + 5} ${top + 4} Z`} fill="#7a4b3e" />
+    <g>
+      {/* Base de piedra de coral */}
+      <rect x={-56} y={0} width={112} height={36} rx={4} fill="#e6dece" {...ink(3)} />
+      <path d="M-56 18 H-14 M10 18 H56 M-14 0 V18 M10 18 V36 M30 0 V18 M-34 18 V36" fill="none" stroke={BR} strokeWidth={2} strokeOpacity={0.55} />
+      <rect x={-62} y={-7} width={124} height={10} rx={3} fill="#d7ccb5" {...ink(3)} />
+      {/* Shisa */}
+      <g transform="translate(0 -7) scale(1.65)">
+        <path d="M-18 -14 C-34 -18 -36 -40 -24 -46 C-26 -36 -18 -30 -12 -26 Z" fill="#b9553a" {...ink(2.2)} />
+        <path d="M-22 0 C-24 -22 -12 -34 4 -34 C18 -34 24 -20 22 0 Z" fill="#df8458" {...ink(2.4)} />
+        <rect x={8} y={-17} width={11} height={17} rx={4} fill="#df8458" {...ink(2.2)} />
+        {mane.map(([mx, my]) => (
+          <circle key={`${mx}-${my}`} cx={mx} cy={my} r={7.5} fill="#b9553a" {...ink(2)} />
+        ))}
+        <circle cx={12} cy={-44} r={16} fill="#df8458" {...ink(2.4)} />
+        <path d="M2 -57 L5 -67 L12 -59 Z" fill="#df8458" {...ink(2)} />
+        <circle cx={16} cy={-48} r={2.8} fill={BR} />
+        <path d="M11 -54 L20 -52" stroke={BR} strokeWidth={1.8} strokeLinecap="round" />
+        <ellipse cx={24} cy={-40} rx={6.5} ry={5} fill="#f0b48a" {...ink(2)} />
+        {open ? (
+          <g>
+            <path d="M11 -34 Q20 -20 30 -34 Z" fill="#8a2f2a" {...ink(2)} />
+            <path d="M15 -34 L16 -30 L18 -34 M23 -34 L24 -30 L26 -34" fill="#fffaf0" />
           </g>
-        );
-      })}
-      <rect x={x - 20} y={y - 3} width={40} height={4} fill="#7a4b3e" />
+        ) : (
+          <path d="M13 -33 Q20 -28 28 -33" fill="none" {...ink(2)} />
+        )}
+        <circle cx={9} cy={-38} r={3.5} fill="#f2b7a9" />
+      </g>
     </g>
   );
 }
 
-/** Monte Fuji con nieve, colinas con cerezos, una pagoda y bruma. Dibujo de 1600 × 400. */
-export function Landscape() {
+// ── Mar de Okinawa ─────────────────────────────────────────────────────
+
+/** Castillo al estilo Shuri: salón rojo con techo curvo de tejas. */
+function Castle({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <rect x={x - 34} y={y - 4} width={68} height={6} fill="#e9dcc4" />
+      <rect x={x - 26} y={y - 20} width={52} height={17} fill="#c8483a" />
+      <g fill="#f2c14e">
+        <rect x={x - 22} y={y - 17} width={4} height={10} />
+        <rect x={x - 10} y={y - 17} width={4} height={10} />
+        <rect x={x + 6} y={y - 17} width={4} height={10} />
+        <rect x={x + 18} y={y - 17} width={4} height={10} />
+      </g>
+      <path d={`M${x - 36} ${y - 19} Q${x} ${y - 38} ${x + 36} ${y - 19} L${x + 30} ${y - 15} L${x - 30} ${y - 15} Z`} fill="#9c3b30" />
+      <path d={`M${x - 20} ${y - 31} Q${x} ${y - 44} ${x + 20} ${y - 31} L${x + 16} ${y - 28} L${x - 16} ${y - 28} Z`} fill="#9c3b30" />
+      <path d={`M${x - 14} ${y - 35} Q${x} ${y - 42} ${x + 14} ${y - 35}`} stroke="#fbefe2" strokeWidth={2} fill="none" />
+    </g>
+  );
+}
+
+/** Sabani: la barca de vela tradicional de Okinawa. */
+function Sabani({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <path d={`M${x - 24} ${y} L${x + 26} ${y} L${x + 18} ${y + 7} L${x - 18} ${y + 7} Z`} fill="#8a5a3e" />
+      <line x1={x} y1={y} x2={x} y2={y - 36} stroke="#7a4b30" strokeWidth={2} />
+      <path d={`M${x + 1} ${y - 34} L${x + 22} ${y - 6} L${x + 1} ${y - 6} Z`} fill="#fffaf0" />
+      <path d={`M${x - 1} ${y - 30} L${x - 16} ${y - 6} L${x - 1} ${y - 6} Z`} fill="#f6e6c8" />
+    </g>
+  );
+}
+
+/** Mar turquesa con islas, castillo, sabani, olas y destellos. Dibujo de 1600 × 400 (horizonte en y = 165). */
+export function Seascape() {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const fuji = `fuji-${id}`;
-  const hill = `hill-${id}`;
-  const mist = `mist-${id}`;
-  const farTrees: Array<[number, number, number]> = [
-    [110, 268, 18],
-    [150, 262, 14],
-    [190, 270, 12],
-    [430, 322, 16],
-    [470, 330, 12],
-    [1490, 262, 18],
-    [1450, 268, 14],
-    [1410, 274, 12],
-    [1170, 326, 16],
-    [1130, 334, 12],
+  const sea = `sea-${id}`;
+  const isle = `isle-${id}`;
+  const waves: Array<[number, number, number]> = [
+    [520, 200, 50],
+    [700, 186, 40],
+    [930, 194, 46],
+    [1110, 206, 54],
+    [620, 228, 60],
+    [880, 236, 58],
+    [1040, 252, 64],
+    [460, 252, 62],
+    [760, 268, 70],
+  ];
+  const glints: Array<[number, number]> = [
+    [790, 178],
+    [826, 190],
+    [760, 196],
+    [850, 208],
+    [800, 214],
   ];
   return (
     <g>
       <defs>
-        <linearGradient id={fuji} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#b9c9e6" />
-          <stop offset="1" stopColor="#e6ecf6" />
+        <linearGradient id={sea} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7ccfd4" />
+          <stop offset="0.35" stopColor="#a6dfdc" />
+          <stop offset="0.75" stopColor="#dff2ec" />
+          <stop offset="1" stopColor="#f3efe1" />
         </linearGradient>
-        <linearGradient id={hill} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#c7d9cf" />
-          <stop offset="1" stopColor="#eef3ec" />
+        <linearGradient id={isle} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#8db7a2" />
+          <stop offset="1" stopColor="#b7d3c4" />
         </linearGradient>
-        <filter id={mist} x="-10%" y="-60%" width="120%" height="220%">
-          <feGaussianBlur stdDeviation="10" />
-        </filter>
       </defs>
 
-      {/* Monte Fuji */}
-      <path d="M420 400 C560 330 690 200 770 124 L800 117 L830 124 C910 200 1040 330 1180 400 Z" fill={`url(#${fuji})`} />
-      <path
-        d="M770 124 L800 117 L830 124 C846 139 860 152 873 166 L856 173 L839 161 L823 177 L806 163 L790 179 L774 164 L757 173 L742 165 C752 152 762 138 770 124 Z"
-        fill="#ffffff"
-        opacity={0.95}
-      />
+      {/* Mar */}
+      <rect x={0} y={165} width={1600} height={235} fill={`url(#${sea})`} />
+      <rect x={0} y={164} width={1600} height={2} fill="#ffffff" opacity={0.7} />
 
-      {/* Colinas a los lados */}
-      <path d="M0 400 L0 300 C120 250 260 270 380 310 C460 335 520 362 560 400 Z" fill={`url(#${hill})`} />
-      <path d="M1600 400 L1600 290 C1480 250 1340 270 1210 315 C1130 340 1080 365 1040 400 Z" fill={`url(#${hill})`} />
+      {/* Islas en el horizonte */}
+      <path d="M430 166 C470 146 520 128 568 128 C620 128 668 146 720 166 Z" fill={`url(#${isle})`} />
+      <path d="M930 166 C980 150 1030 136 1082 138 C1130 140 1174 152 1220 166 Z" fill={`url(#${isle})`} />
+      <path d="M758 166 C772 158 790 156 806 166 Z" fill={`url(#${isle})`} opacity={0.8} />
+      <path d="M250 166 C280 158 316 156 350 166 Z" fill={`url(#${isle})`} opacity={0.6} />
+      <path d="M1300 166 C1330 156 1370 156 1400 166 Z" fill={`url(#${isle})`} opacity={0.6} />
+      <Castle x={1078} y={140} />
 
-      {/* Cerezos lejanos sobre las colinas */}
-      {farTrees.map(([tx, ty, tr]) => (
-        <g key={`${tx}-${ty}`} opacity={0.85}>
-          <circle cx={tx} cy={ty} r={tr} fill="#f3b8c8" />
-          <circle cx={tx - tr * 0.4} cy={ty - tr * 0.3} r={tr * 0.6} fill="#fbd9e2" />
-        </g>
-      ))}
-
-      <Pagoda x={300} y={300} />
-
-      {/* Bruma */}
-      <g filter={`url(#${mist})`} fill="#ffffff">
-        <ellipse cx={800} cy={336} rx={430} ry={22} opacity={0.6} />
-        <ellipse cx={470} cy={366} rx={300} ry={16} opacity={0.5} />
-        <ellipse cx={1140} cy={356} rx={320} ry={18} opacity={0.5} />
+      {/* Olas y destellos */}
+      <g stroke="#ffffff" strokeWidth={3} strokeLinecap="round" fill="none" opacity={0.65}>
+        {waves.map(([wx, wy, ww]) => (
+          <path key={`${wx}-${wy}`} d={`M${wx} ${wy} q${ww / 4} -6 ${ww / 2} 0 t${ww / 2} 0`} />
+        ))}
       </g>
+      <g fill="#ffffff">
+        {glints.map(([gx, gy]) => (
+          <path key={`${gx}-${gy}`} d={`M${gx} ${gy - 5} L${gx + 1.5} ${gy - 1.5} L${gx + 5} ${gy} L${gx + 1.5} ${gy + 1.5} L${gx} ${gy + 5} L${gx - 1.5} ${gy + 1.5} L${gx - 5} ${gy} L${gx - 1.5} ${gy - 1.5} Z`} />
+        ))}
+      </g>
+
+      <Sabani x={892} y={206} />
     </g>
   );
 }

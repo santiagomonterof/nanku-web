@@ -4,20 +4,20 @@ import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { motion, useTransform, type MotionValue, type Variants } from "motion/react";
 import gsap from "gsap";
 import { cx } from "@/lib/cx";
-import { Landscape, SakuraBranch, SakuraTree } from "./art";
+import { HibiscusBranch, PalmTree, Seascape, Shisa } from "./art";
 import styles from "./HeroDecor.module.scss";
 
 /*
- * Naturaleza japonesa alrededor del logo, en tres planos de profundidad:
- *  - lejos: el monte Fuji, colinas con cerezos, una pagoda y bruma;
- *  - medio: dos árboles de sakura que enmarcan los costados;
- *  - cerca: ramas de sakura en las esquinas de arriba.
+ * Okinawa alrededor del logo, en tres planos de profundidad:
+ *  - lejos: el mar turquesa con islas, un castillo rojo y una sabani;
+ *  - medio: dos palmeras que enmarcan los costados;
+ *  - cerca: ramas de hibisco arriba y una pareja de shisa abajo.
  * Cada plano se mueve distinto con el cursor y con el scroll (parallax).
  */
 
 type Phase = "hidden" | "shown";
 type Depth = "far" | "mid" | "near";
-type Kind = "landscape" | "tree" | "branch";
+type Kind = "landscape" | "tree" | "branch" | "guardian";
 
 type Piece = {
   /** Clase con la posición (HeroDecor.module.scss). */
@@ -32,11 +32,14 @@ type Piece = {
 };
 
 const PIECES: Piece[] = [
-  { id: "landscape", kind: "landscape", depth: "far", viewBox: "0 0 1600 400", fit: "xMidYMax slice", order: 0, art: <Landscape /> },
-  { id: "treeLeft", kind: "tree", depth: "mid", viewBox: "0 0 220 800", fit: "xMinYMax meet", order: 0, art: <SakuraTree /> },
-  { id: "treeRight", kind: "tree", depth: "mid", viewBox: "0 0 220 800", fit: "xMinYMax meet", order: 1, art: <SakuraTree variant="right" /> },
-  { id: "branchLeft", kind: "branch", depth: "near", viewBox: "-14 0 380 180", fit: "xMidYMid meet", order: 0, art: <SakuraBranch /> },
-  { id: "branchRight", kind: "branch", depth: "near", viewBox: "-14 0 380 180", fit: "xMidYMid meet", order: 1, art: <SakuraBranch /> },
+  { id: "landscape", kind: "landscape", depth: "far", viewBox: "0 0 1600 400", fit: "xMidYMax slice", order: 0, art: <Seascape /> },
+  { id: "treeLeft", kind: "tree", depth: "mid", viewBox: "0 0 220 800", fit: "xMinYMax meet", order: 0, art: <PalmTree /> },
+  { id: "treeRight", kind: "tree", depth: "mid", viewBox: "0 0 220 800", fit: "xMinYMax meet", order: 1, art: <PalmTree /> },
+  { id: "branchLeft", kind: "branch", depth: "near", viewBox: "-14 0 380 180", fit: "xMidYMid meet", order: 0, art: <HibiscusBranch /> },
+  { id: "branchRight", kind: "branch", depth: "near", viewBox: "-14 0 380 180", fit: "xMidYMid meet", order: 1, art: <HibiscusBranch /> },
+  // La pareja de shisa: boca abierta a la izquierda, cerrada a la derecha (mirando al centro).
+  { id: "shisaLeft", kind: "guardian", depth: "near", viewBox: "-70 -125 140 165", fit: "xMidYMax meet", order: 0, art: <Shisa open /> },
+  { id: "shisaRight", kind: "guardian", depth: "near", viewBox: "-70 -125 140 165", fit: "xMidYMax meet", order: 1, art: <Shisa /> },
 ];
 
 // ── Entradas ───────────────────────────────────────────────────────────
@@ -57,6 +60,16 @@ const enter: Record<Kind, Variants> = {
     hidden: ({ dir }: Cue) => ({ opacity: 0, x: dir * 70 }),
     shown: ({ i }: Cue) => ({ opacity: 1, x: 0, transition: { delay: 0.4 + i * 0.12, duration: 1.6, ease: EASE } }),
   },
+  // Los shisa suben con rebote, como estatuas que aparecen a cuidar la casa.
+  guardian: {
+    hidden: { opacity: 0, y: 50, scale: 0.8 },
+    shown: ({ i }: Cue) => ({
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: { delay: 1.15 + i * 0.15, type: "spring", stiffness: 200, damping: 15, opacity: { delay: 1.15 + i * 0.15, duration: 0.2 } },
+    }),
+  },
   // Las ramas entran desde su borde, apenas giradas (y sus flores se abren).
   branch: {
     hidden: ({ dir }: Cue) => ({ opacity: 0, x: `${dir * 18}%`, rotate: dir * 6 }),
@@ -74,7 +87,7 @@ function PieceView({ piece, state }: { piece: Piece; state: Phase }) {
       initial="hidden"
       animate={state}
     >
-      {/* Movimiento propio en reposo (las ramas y los árboles se mecen). */}
+      {/* Movimiento propio en reposo (las ramas y las palmeras se mecen). */}
       <div className={styles.idle}>
         <svg viewBox={piece.viewBox} preserveAspectRatio={piece.fit} aria-hidden="true" focusable="false">
           {piece.art}

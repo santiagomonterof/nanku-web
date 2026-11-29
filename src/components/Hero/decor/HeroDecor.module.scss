@@ -1,6 +1,6 @@
 @use "../../../styles/mixins" as *;
 
-// ── Capa de naturaleza ────────────────────────
+// ── Capa de Okinawa ───────────────────────────
 // Cubre todo el inicio, por detrás del logo y de los pétalos.
 .decor {
   // Escala común de las ramas (px por unidad de dibujo).
@@ -33,7 +33,7 @@
   height: 100%;
 }
 
-// ── Paisaje lejano (Fuji, colinas, pagoda, bruma) ──
+// ── Mar de Okinawa (islas, castillo, sabani) ──
 // Un poco más ancho que la pantalla: el parallax del cursor no deja bordes.
 .landscape {
   right: -2%;
@@ -42,7 +42,7 @@
   height: 46vh;
 }
 
-// ── Árboles a los costados ────────────────────
+// ── Palmeras a los costados ───────────────────
 // El ancho nunca llega al logo: es el menor entre 17vw y el margen libre
 // que deja el logo (50vw − 50vh cuando el logo está limitado por el alto).
 .tree {
@@ -60,7 +60,7 @@
   left: -1vw;
 }
 
-// El árbol derecho es el mismo dibujo en espejo.
+// La palmera derecha es el mismo dibujo en espejo.
 .treeRight {
   right: -1vw;
 
@@ -74,7 +74,7 @@
   }
 }
 
-// ── Ramas en primer plano ─────────────────────
+// ── Ramas de hibisco en primer plano ──────────
 .branch {
   top: var(--header-h);
   width: calc(300 * var(--k));
@@ -106,8 +106,28 @@
   }
 }
 
+// ── Pareja de shisa abajo, a los lados del logo ──
+.guardian {
+  top: 60%;
+  width: calc(140 * var(--k));
+  aspect-ratio: 140 / 165;
+}
+
+.shisaLeft {
+  left: 6%;
+}
+
+// El de la derecha mira hacia el centro (espejo).
+.shisaRight {
+  right: 6%;
+
+  svg {
+    transform: scaleX(-1);
+  }
+}
+
 // ── Pantallas en vertical (tablet y celular) ──
-// El logo ocupa casi todo el ancho: los árboles quedan abajo, debajo del logo.
+// El logo ocupa casi todo el ancho: palmeras y shisa quedan abajo, debajo del logo.
 @media (orientation: portrait) {
   .landscape {
     height: 32vh;
@@ -116,6 +136,18 @@
   .tree {
     width: calc(30vh * 0.275);
     height: 30vh;
+  }
+
+  .guardian {
+    top: 74%;
+  }
+
+  .shisaLeft {
+    left: 14%;
+  }
+
+  .shisaRight {
+    right: 14%;
   }
 }
 
@@ -131,6 +163,19 @@
   .tree {
     width: calc(26vh * 0.275);
     height: 26vh;
+  }
+
+  .guardian {
+    top: 73%;
+    width: calc(150 * var(--k));
+  }
+
+  .shisaLeft {
+    left: 16%;
+  }
+
+  .shisaRight {
+    right: 16%;
   }
 }
 
