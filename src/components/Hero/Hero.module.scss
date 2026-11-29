@@ -1,13 +1,24 @@
 @use "../../styles/mixins" as *;
 
-.hero {
+// ── Contenedor del scroll ─────────────────────
+// Mide dos pantallas pero "devuelve" una con el margen negativo: durante esa
+// pantalla extra el inicio queda fijo y la sección siguiente sube por encima
+// (Concepto ya tiene fondo crema y z-index 2).
+.wrap {
   position: relative;
   z-index: 1;
+  height: 200vh;
+  height: 200svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
+}
+
+.hero {
+  position: sticky;
+  top: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  // Alto fijo (no mínimo): los stickers se ubican dentro del espacio libre
-  // entre el encabezado y el texto deslizante, y necesitan conocer su alto.
   height: 100vh;
   height: 100svh;
   min-height: 560px;
@@ -16,6 +27,52 @@
   overflow: clip;
   background: var(--cream);
   isolation: isolate;
+  transform-origin: 50% 40%;
+  will-change: transform;
+}
+
+// ── Capas de fondo ────────────────────────────
+// Si no hay WebGL, queda este degradado quieto con los mismos colores.
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 45% 40% at 50% 46%, #fbefd0 0%, transparent 70%),
+    radial-gradient(ellipse 60% 55% at 15% 20%, #d8eaf9 0%, transparent 70%),
+    radial-gradient(ellipse 55% 50% at 85% 75%, #f6cfc4 0%, transparent 70%),
+    var(--cream);
+}
+
+// Grano de papel sobre el cielo (textura fija, no cuesta nada animar).
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.31 0 0 0 0 0.19 0 0 0 0 0.15 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.petals {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: var(--brown);
+  pointer-events: none;
 }
 
 // ── Logo ──────────────────────────────────────
@@ -28,22 +85,24 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 1vh var(--gutter) 2vh;
-  // Los stickers miden su tamaño con este espacio (unidades cqw/cqh).
-  container-type: size;
-  // Deja pasar el cursor a los stickers de atrás, salvo sobre el propio logo.
+  // Deja lugar abajo para la cinta.
+  padding: 1vh var(--gutter) clamp(96px, 17vh, 190px);
+  perspective: 1400px;
   pointer-events: none;
+}
+
+.tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 // Logo primario del manual: el conejo a la izquierda y el logotipo a la derecha.
 // Las posiciones (en %) salen de las medidas originales: 935.17 × 398.
 .lockup {
   position: relative;
-  z-index: 1;
-  width: min(64vw, 112vh, 1180px);
+  width: min(64vw, 100vh, 1180px);
   aspect-ratio: 935.17 / 398;
   color: var(--brown);
-  will-change: transform;
 }
 
 .bunny {
@@ -93,10 +152,125 @@
   }
 }
 
+// ── Detalles editoriales ──────────────────────
+.side {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  margin: 0;
+  writing-mode: vertical-rl;
+  translate: 0 -50%;
+  font-size: clamp(0.72rem, 0.85vw, 0.86rem);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(79, 49, 39, 0.62);
+}
+
+.sideLeft {
+  left: clamp(14px, 2.2vw, 40px);
+  font-family: var(--font-ja);
+  letter-spacing: 0.5em;
+}
+
+.sideRight {
+  right: clamp(14px, 2.2vw, 40px);
+}
+
+// Sello redondo con texto que gira.
+.badge {
+  position: absolute;
+  right: clamp(18px, 5vw, 90px);
+  // Sobre la cinta (que sube hacia la derecha por la inclinación).
+  bottom: clamp(140px, 24vh, 250px);
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: clamp(88px, 8.5vw, 128px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brown);
+  color: var(--cream);
+  box-shadow:
+    0 0 0 4px rgba(255, 253, 246, 0.9),
+    0 12px 30px rgba(79, 49, 39, 0.25);
+  cursor: pointer;
+}
+
+.badgeRing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 14s linear infinite;
+}
+
+.badgeText {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--cream);
+}
+
+.badgeArrow {
+  width: 30%;
+  animation: nudge 1.8s ease-in-out infinite;
+}
+
+// ── Cinta con el texto deslizante ─────────────
+.ribbon {
+  position: absolute;
+  right: -6%;
+  bottom: clamp(26px, 6vh, 64px);
+  left: -6%;
+  z-index: 5;
+  padding: clamp(6px, 1.1vh, 12px) 0;
+  background: var(--brown);
+  box-shadow: 0 18px 40px rgba(79, 49, 39, 0.22);
+  rotate: -3deg;
+  pointer-events: none;
+}
+
+.slider {
+  position: relative;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  font-size: clamp(2.1rem, 4.6vw, 4.8rem);
+  will-change: transform;
+
+  &:nth-of-type(2) {
+    position: absolute;
+    top: 0;
+    left: 100%;
+  }
+}
+
+.marqueeItem {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 0.32em;
+}
+
+.marqueeHeart {
+  width: 0.4em;
+  margin-left: 0.34em;
+  color: var(--blush);
+}
+
 // Tablets en vertical: sobra alto, así que el logo puede crecer.
 @media (min-width: 768px) and (orientation: portrait) {
   .lockup {
-    width: min(82vw, 1180px);
+    width: min(84vw, 1180px);
   }
 
   .tagline {
@@ -144,49 +318,20 @@
   .tagline {
     max-width: 30ch;
   }
-}
 
-// ── Texto deslizante ──────────────────────────
-.sliderContainer {
-  position: relative;
-  z-index: 3;
-  width: 100%;
-  padding: clamp(6px, 1.4vh, 16px) 0 clamp(14px, 2.6vh, 30px);
-  pointer-events: none;
-}
-
-.slider {
-  position: relative;
-  width: max-content;
-  white-space: nowrap;
-  will-change: transform;
-}
-
-.track {
-  display: flex;
-  align-items: center;
-  // Algo más chico que al principio (y según el alto en pantallas bajas):
-  // deja espacio para los stickers alrededor del logo.
-  font-size: clamp(3.4rem, min(8vw, 12vh), 8.5rem);
-  will-change: transform;
-
-  &:nth-of-type(2) {
-    position: absolute;
-    top: 0;
-    left: 100%;
+  .side {
+    display: none;
   }
-}
 
-.marqueeItem {
-  display: inline-flex;
-  align-items: center;
-  padding-left: 0.28em;
-}
+  .center {
+    padding-bottom: clamp(110px, 18vh, 160px);
+  }
 
-.marqueeHeart {
-  width: 0.42em;
-  margin-left: 0.32em;
-  color: var(--brown);
+  .badge {
+    right: 18px;
+    bottom: clamp(110px, 17vh, 150px);
+    width: 76px;
+  }
 }
 
 @keyframes bunnyFloat {
@@ -195,5 +340,29 @@
   }
   to {
     transform: translateY(-2.5%) rotate(1.5deg);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(-8%);
+  }
+  50% {
+    transform: translateY(12%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badgeRing,
+  .badgeArrow,
+  .bunnyFloat {
+    animation: none;
   }
 }

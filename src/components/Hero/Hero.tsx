@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useScroll, useTransform, type Variants } from "motion/react";
+import { motion, useMotionValue, useScroll, useSpring, useTransform, type Variants } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Bunny from "@/components/brand/Bunny";
@@ -10,25 +10,36 @@ import Wordmark from "@/components/brand/Wordmark";
 import { kana } from "@/components/brand/paths";
 import StickerText from "@/components/common/StickerText";
 import { useAppState } from "@/components/providers/AppState";
+import { useScrollApi } from "@/components/providers/SmoothScroll";
 import { site } from "@/data/site";
-import HeroStickers from "./stickers/HeroStickers";
+import { cx } from "@/lib/cx";
+import HeroSky from "./HeroSky";
+import Petals from "./Petals";
 import styles from "./Hero.module.scss";
 
+/*
+ * Inicio: el logo grande al centro sobre un cielo de acuarela que fluye
+ * (WebGL) y pétalos de sakura. Al bajar, el inicio queda fijo y se aleja como
+ * una tarjeta mientras la siguiente sección sube por encima.
+ */
+
 const pop: Variants = {
-  hidden: { scale: 0.3, opacity: 0 },
+  hidden: { scale: 0.4, opacity: 0, y: 40, rotate: -8 },
   shown: (delay: number) => ({
     scale: 1,
     opacity: 1,
-    transition: { delay, type: "spring", stiffness: 260, damping: 16, opacity: { delay, duration: 0.2 } },
+    y: 0,
+    rotate: 0,
+    transition: { delay, type: "spring", stiffness: 220, damping: 15, opacity: { delay, duration: 0.25 } },
   }),
 };
 
 const rise: Variants = {
-  hidden: { y: 24, opacity: 0 },
+  hidden: { y: 28, opacity: 0 },
   shown: (delay: number) => ({
     y: 0,
     opacity: 1,
-    transition: { delay, duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+    transition: { delay, duration: 1, ease: [0.22, 1, 0.36, 1] },
   }),
 };
 
@@ -51,24 +62,41 @@ function MarqueeTrack() {
   );
 }
 
-const lerp = (a: number, b: number, t: number) => a * (1 - t) + b * t;
-
 export default function Hero() {
   const { ready } = useAppState();
+  const { scrollTo } = useScrollApi();
   const state = ready ? "shown" : "hidden";
 
-  const hero = useRef<HTMLElement>(null);
+  const wrap = useRef<HTMLElement>(null);
   const slider = useRef<HTMLDivElement>(null);
   const firstText = useRef<HTMLDivElement>(null);
   const secondText = useRef<HTMLDivElement>(null);
-  const planeNear = useRef<HTMLDivElement>(null);
-  const planeFar = useRef<HTMLDivElement>(null);
 
-  // Parallax al hacer scroll: el logo baja más lento, los stickers suben.
-  const { scrollYProgress } = useScroll({ target: hero, offset: ["start start", "end start"] });
-  const lockupY = useTransform(scrollYProgress, [0, 1], ["0vh", "20vh"]);
-  const nearY = useTransform(scrollYProgress, [0, 1], ["0vh", "-16vh"]);
-  const farY = useTransform(scrollYProgress, [0, 1], ["0vh", "-7vh"]);
+  // Salida: el inicio queda fijo y se aleja (más chico, inclinado, con
+  // esquinas redondas y algo más oscuro) mientras la sección siguiente lo tapa.
+  const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.86]);
+  const heroRotate = useTransform(scrollYProgress, [0, 1], [0, -3]);
+  const heroRadius = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const shade = useTransform(scrollYProgress, [0, 1], [0, 0.42]);
+  const lockupY = useTransform(scrollYProgress, [0, 1], ["0vh", "9vh"]);
+
+  // El logo se inclina apenas hacia el cursor, como una tarjeta en 3D.
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const rotateX = useSpring(tiltX, { stiffness: 110, damping: 18, mass: 0.6 });
+  const rotateY = useSpring(tiltY, { stiffness: 110, damping: 18, mass: 0.6 });
+
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const onMove = (e: PointerEvent) => {
+      tiltY.set((e.clientX / window.innerWidth - 0.5) * 9);
+      tiltX.set(-(e.clientY / window.innerHeight - 0.5) * 7);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [tiltX, tiltY]);
 
   // Texto deslizante infinito que cambia de sentido según la dirección del scroll.
   useEffect(() => {
@@ -95,7 +123,7 @@ export default function Hero() {
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
     });
-    if (hero.current) observer.observe(hero.current);
+    if (wrap.current) observer.observe(wrap.current);
 
     const tick = (_time: number, deltaTime: number) => {
       if (!visible) return;
@@ -115,106 +143,113 @@ export default function Hero() {
     };
   }, []);
 
-  // Los stickers siguen al cursor en dos planos de profundidad.
-  useEffect(() => {
-    const el = hero.current;
-    if (!el) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const planes: Array<[HTMLDivElement | null, number]> = [
-      [planeNear.current, 26],
-      [planeFar.current, 11],
-    ];
-    const target = { x: 0, y: 0 };
-    const current = { x: 0, y: 0 };
-    let rafId: number | null = null;
-
-    const render = () => {
-      current.x = lerp(current.x, target.x, 0.07);
-      current.y = lerp(current.y, target.y, 0.07);
-      for (const [plane, depth] of planes) {
-        if (plane) gsap.set(plane, { x: current.x * depth, y: current.y * depth });
-      }
-      const moving = Math.abs(current.x - target.x) > 0.001 || Math.abs(current.y - target.y) > 0.001;
-      rafId = moving ? requestAnimationFrame(render) : null;
-    };
-
-    const onMove = (e: MouseEvent) => {
-      target.x = (e.clientX / window.innerWidth - 0.5) * -2;
-      target.y = (e.clientY / window.innerHeight - 0.5) * -2;
-      if (rafId === null) rafId = requestAnimationFrame(render);
-    };
-
-    el.addEventListener("mousemove", onMove);
-    return () => {
-      el.removeEventListener("mousemove", onMove);
-      if (rafId !== null) cancelAnimationFrame(rafId);
-    };
-  }, []);
-
   return (
-    <section id="inicio" ref={hero} className={styles.hero}>
-      <h1 className="sr-only">
-        {site.name} — {site.tagline}
-      </h1>
+    <section id="inicio" ref={wrap} className={styles.wrap}>
+      <motion.div className={styles.hero} style={{ scale: heroScale, rotate: heroRotate, borderRadius: heroRadius }}>
+        <h1 className="sr-only">
+          {site.name} — {site.tagline}
+        </h1>
 
-      {/* ── Logo, con los stickers de la cafetería alrededor ── */}
-      <div className={styles.center}>
-        <HeroStickers state={state} nearRef={planeNear} farRef={planeFar} nearY={nearY} farY={farY} />
-        <motion.div className={styles.lockup} style={{ y: lockupY }}>
-          <motion.div
-            className={styles.bunny}
-            variants={pop}
-            custom={0.15}
-            initial="hidden"
-            animate={state}
-            whileTap={{ scale: 0.9, rotate: -5 }}
-          >
-            <div className={styles.bunnyFloat}>
-              <Bunny lookAt blink />
+        <HeroSky ready={ready} className={styles.sky} />
+        <Petals active={ready} className={styles.petals} />
+
+        {/* ── Logo ────────────────────────────────────── */}
+        <div className={styles.center}>
+          <motion.div className={styles.tilt} style={{ rotateX, rotateY, y: lockupY }}>
+            <div className={styles.lockup}>
+              <motion.div
+                className={styles.bunny}
+                variants={pop}
+                custom={0.2}
+                initial="hidden"
+                animate={state}
+                whileTap={{ scale: 0.9, rotate: -5 }}
+              >
+                <div className={styles.bunnyFloat}>
+                  <Bunny lookAt blink />
+                </div>
+              </motion.div>
+
+              <div className={styles.word}>
+                <Wordmark state={state} delay={0.45} playful />
+              </div>
+
+              <motion.svg
+                className={styles.kana}
+                viewBox={`0 0 ${kana.width} ${kana.height}`}
+                fill="currentColor"
+                aria-hidden="true"
+                variants={rise}
+                custom={1.05}
+                initial="hidden"
+                animate={state}
+              >
+                <path d={kana.d} />
+              </motion.svg>
             </div>
           </motion.div>
 
-          <div className={styles.word}>
-            <Wordmark state={state} delay={0.35} playful />
-          </div>
+          {/* <motion.p className={styles.tagline} variants={rise} custom={1.05} initial="hidden" animate={state}>
+            <strong>{site.tagline}.</strong> Hechos a mano y a pedido, porque lo bueno toma su tiempo.
+          </motion.p> */}
+        </div>
 
-          <motion.svg
-            className={styles.kana}
-            viewBox={`0 0 ${kana.width} ${kana.height}`}
-            fill="currentColor"
-            aria-hidden="true"
-            variants={rise}
-            custom={0.95}
-            initial="hidden"
-            animate={state}
-          >
-            <path d={kana.d} />
-          </motion.svg>
+        {/* ── Detalles editoriales a los costados ──────── */}
+        <motion.p className={cx(styles.side, styles.sideLeft)} lang="ja" variants={rise} custom={1.25} initial="hidden" animate={state}>
+          手作りの日本のお菓子
+        </motion.p>
+        <motion.p className={cx(styles.side, styles.sideRight)} variants={rise} custom={1.35} initial="hidden" animate={state}>
+          Hecho a mano · A pedido · Santa Cruz
+        </motion.p>
+
+        {/* ── Sello giratorio que invita a bajar ───────── */}
+        <motion.button
+          type="button"
+          className={styles.badge}
+          onClick={() => scrollTo("#concepto")}
+          aria-label="Bajar a conocer Nankuru Naisa"
+          variants={pop}
+          custom={1.4}
+          initial="hidden"
+          animate={state}
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.94 }}
+        >
+          <svg className={styles.badgeRing} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="hero-badge-path" d="M60 60 m-43 0 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0" />
+            </defs>
+            <text className={styles.badgeText}>
+              <textPath href="#hero-badge-path" textLength="268" lengthAdjust="spacing">
+                Desliza ♥ Desliza ♥ Desliza ♥
+              </textPath>
+            </text>
+          </svg>
+          <svg className={styles.badgeArrow} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 4v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </motion.button>
+
+        {/* ── Cinta con los productos (texto deslizante) ── */}
+        <motion.div
+          className={styles.ribbon}
+          aria-hidden="true"
+          initial={{ y: "160%" }}
+          animate={ready ? { y: "0%" } : { y: "160%" }}
+          transition={{ delay: 0.85, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div ref={slider} className={styles.slider}>
+            <div ref={firstText} className={styles.track}>
+              <MarqueeTrack />
+            </div>
+            <div ref={secondText} className={styles.track}>
+              <MarqueeTrack />
+            </div>
+          </div>
         </motion.div>
 
-        {/* <motion.p className={styles.tagline} variants={rise} custom={1.05} initial="hidden" animate={state}>
-          <strong>{site.tagline}.</strong> Hechos a mano y a pedido, porque lo bueno toma su tiempo.
-        </motion.p> */}
-      </div>
-
-      {/* ── Texto deslizante ────────────────────────── */}
-      <motion.div
-        className={styles.sliderContainer}
-        aria-hidden="true"
-        initial={{ y: "60%", opacity: 0 }}
-        animate={ready ? { y: "0%", opacity: 1 } : { y: "60%", opacity: 0 }}
-        transition={{ delay: 0.7, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div ref={slider} className={styles.slider}>
-          <div ref={firstText} className={styles.track}>
-            <MarqueeTrack />
-          </div>
-          <div ref={secondText} className={styles.track}>
-            <MarqueeTrack />
-          </div>
-        </div>
+        {/* Se oscurece un poco al alejarse. */}
+        <motion.div className={styles.shade} style={{ opacity: shade }} aria-hidden="true" />
       </motion.div>
     </section>
   );

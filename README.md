@@ -50,16 +50,15 @@ Para cambiarlas basta reemplazar el archivo conservando el nombre.
 ## Animaciones
 
 Librerías: [Motion](https://motion.dev), [GSAP](https://gsap.com) (con ScrollTrigger) y [Lenis](https://lenis.darkroom.engineering) para el scroll suave.
-Los stickers de la cafetería que rodean el logo son dibujos SVG hechos en código (`src/components/Hero/stickers/`):
-`art.tsx` tiene cada dibujo, `HeroStickers.tsx` decide cuáles se muestran y en qué orden caen, y
-`stickers.module.scss` guarda la posición de cada uno en escritorio, tablet y celular.
+El cielo del inicio es un shader WebGL propio, sin librerías (`src/components/Hero/HeroSky.tsx`): sus colores son las
+constantes `CREAM`, `BLUE`, `SKY`, `BUTTER` y `BLUSH`. Los pétalos de sakura son un canvas 2D (`Petals.tsx`).
 Los efectos siguen las técnicas de los tutoriales de [Olivier Larose](https://blog.olivierlarose.com/tutorials):
 
 | Sección | Efecto |
 | --- | --- |
 | Carga | Palabras que cambian y cortina con borde curvo |
 | Encabezado | Botón de menú magnético y menú lateral con curva |
-| Inicio | Logo letra por letra al centro, rodeado de stickers de la cafetería (faroles, shisa, gato de la suerte, mesita de té…): primero aparecen las siluetas y luego cada sticker cae en su lugar; siguen al cursor y se levantan al pasar por encima; texto deslizante infinito |
+| Inicio | Cielo de acuarela que fluye y se abre en círculo (shader WebGL, el cursor lo empuja como pintura), pétalos de sakura que esquivan el cursor, logo letra por letra con leve inclinación 3D, sello giratorio y cinta con texto deslizante; al bajar, el inicio queda fijo y se aleja como una tarjeta mientras la siguiente sección sube (transición en perspectiva) |
 | Concepto | Sección fija estilo Phin Phin: el meron pan se marca, crece y se dora con el scroll, con pasos tipo sticker y temporizador |
 | Valores | Cartas en abanico: al tocar una, viaja al centro, crece y se da vuelta con su foto |
 | Proverbio | Máscara que sigue al cursor (la «lente» que traduce) |
