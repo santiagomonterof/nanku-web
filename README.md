@@ -58,7 +58,7 @@ Los efectos siguen las técnicas de los tutoriales de [Olivier Larose](https://b
 | --- | --- |
 | Carga | Palabras que cambian y cortina con borde curvo |
 | Encabezado | Botón de menú magnético y menú lateral con curva |
-| Inicio | Cielo de acuarela que fluye y se abre en círculo (shader WebGL, el cursor lo empuja como pintura), pétalos de sakura que esquivan el cursor, logo letra por letra con leve inclinación 3D, sello giratorio y cinta con texto deslizante; al bajar, el inicio queda fijo y se aleja como una tarjeta mientras la siguiente sección sube (transición en perspectiva) |
+| Inicio | Cielo de acuarela que fluye y se abre en círculo (shader WebGL, el cursor lo empuja como pintura), pétalos de sakura que esquivan el cursor, logo letra por letra con leve inclinación 3D y texto deslizante infinito abajo; al bajar, el inicio queda fijo y se aleja como una tarjeta mientras la siguiente sección sube (transición en perspectiva) |
 | Concepto | Sección fija estilo Phin Phin: el meron pan se marca, crece y se dora con el scroll, con pasos tipo sticker y temporizador |
 | Valores | Cartas en abanico: al tocar una, viaja al centro, crece y se da vuelta con su foto |
 | Proverbio | Máscara que sigue al cursor (la «lente» que traduce) |

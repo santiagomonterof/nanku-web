@@ -10,7 +10,6 @@ import Wordmark from "@/components/brand/Wordmark";
 import { kana } from "@/components/brand/paths";
 import StickerText from "@/components/common/StickerText";
 import { useAppState } from "@/components/providers/AppState";
-import { useScrollApi } from "@/components/providers/SmoothScroll";
 import { site } from "@/data/site";
 import { cx } from "@/lib/cx";
 import HeroSky from "./HeroSky";
@@ -64,7 +63,6 @@ function MarqueeTrack() {
 
 export default function Hero() {
   const { ready } = useAppState();
-  const { scrollTo } = useScrollApi();
   const state = ready ? "shown" : "hidden";
 
   const wrap = useRef<HTMLElement>(null);
@@ -202,41 +200,13 @@ export default function Hero() {
           Hecho a mano · A pedido · Santa Cruz
         </motion.p>
 
-        {/* ── Sello giratorio que invita a bajar ───────── */}
-        <motion.button
-          type="button"
-          className={styles.badge}
-          onClick={() => scrollTo("#concepto")}
-          aria-label="Bajar a conocer Nankuru Naisa"
-          variants={pop}
-          custom={1.4}
-          initial="hidden"
-          animate={state}
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.94 }}
-        >
-          <svg className={styles.badgeRing} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-            <defs>
-              <path id="hero-badge-path" d="M60 60 m-43 0 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0" />
-            </defs>
-            <text className={styles.badgeText}>
-              <textPath href="#hero-badge-path" textLength="268" lengthAdjust="spacing">
-                Desliza ♥ Desliza ♥ Desliza ♥
-              </textPath>
-            </text>
-          </svg>
-          <svg className={styles.badgeArrow} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M12 4v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </motion.button>
-
-        {/* ── Cinta con los productos (texto deslizante) ── */}
+        {/* ── Texto deslizante ────────────────────────── */}
         <motion.div
-          className={styles.ribbon}
+          className={styles.sliderContainer}
           aria-hidden="true"
-          initial={{ y: "160%" }}
-          animate={ready ? { y: "0%" } : { y: "160%" }}
-          transition={{ delay: 0.85, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ y: "60%", opacity: 0 }}
+          animate={ready ? { y: "0%", opacity: 1 } : { y: "60%", opacity: 0 }}
+          transition={{ delay: 0.7, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
         >
           <div ref={slider} className={styles.slider}>
             <div ref={firstText} className={styles.track}>
