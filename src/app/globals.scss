@@ -136,8 +136,11 @@ html.lenis body {
   overflow: hidden;
 }
 
-html.scroll-locked,
-html.scroll-locked body {
+// Scroll bloqueado (preloader, menú lateral, carta abierta). Solo en <html>: si
+// <body> también tiene overflow, pasa a ser su propio contenedor de scroll y los
+// `position: sticky` (Concepto, Zoom parallax, Productos, Fidelidad) se despegan
+// y saltan fuera de la pantalla mientras el menú está abierto.
+html.scroll-locked {
   overflow: hidden;
 }
 
