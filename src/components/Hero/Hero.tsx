@@ -11,7 +11,7 @@ import { kana } from "@/components/brand/paths";
 import StickerText from "@/components/common/StickerText";
 import { useAppState } from "@/components/providers/AppState";
 import { site } from "@/data/site";
-import { cx } from "@/lib/cx";
+import HeroDecor from "./decor/HeroDecor";
 import HeroSky from "./HeroSky";
 import Petals from "./Petals";
 import styles from "./Hero.module.scss";
@@ -149,6 +149,8 @@ export default function Hero() {
         </h1>
 
         <HeroSky ready={ready} className={styles.sky} />
+        {/* Fuji, árboles y ramas de sakura alrededor del logo. */}
+        <HeroDecor state={state} progress={scrollYProgress} />
         <Petals active={ready} className={styles.petals} />
 
         {/* ── Logo ────────────────────────────────────── */}
@@ -191,14 +193,6 @@ export default function Hero() {
             <strong>{site.tagline}.</strong> Hechos a mano y a pedido, porque lo bueno toma su tiempo.
           </motion.p> */}
         </div>
-
-        {/* ── Detalles editoriales a los costados ──────── */}
-        <motion.p className={cx(styles.side, styles.sideLeft)} lang="ja" variants={rise} custom={1.25} initial="hidden" animate={state}>
-          手作りの日本のお菓子
-        </motion.p>
-        <motion.p className={cx(styles.side, styles.sideRight)} variants={rise} custom={1.35} initial="hidden" animate={state}>
-          Hecho a mano · A pedido · Santa Cruz
-        </motion.p>
 
         {/* ── Texto deslizante ────────────────────────── */}
         <motion.div

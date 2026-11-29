@@ -51,14 +51,15 @@ Para cambiarlas basta reemplazar el archivo conservando el nombre.
 
 Librerías: [Motion](https://motion.dev), [GSAP](https://gsap.com) (con ScrollTrigger) y [Lenis](https://lenis.darkroom.engineering) para el scroll suave.
 El cielo del inicio es un shader WebGL propio, sin librerías (`src/components/Hero/HeroSky.tsx`): sus colores son las
-constantes `CREAM`, `BLUE`, `SKY`, `BUTTER` y `BLUSH`. Los pétalos de sakura son un canvas 2D (`Petals.tsx`).
+constantes `CREAM`, `BLUE`, `SKY`, `BUTTER` y `BLUSH`. Los pétalos de sakura son un canvas 2D (`Petals.tsx`) y el
+paisaje (Fuji, árboles y ramas) son dibujos SVG en `src/components/Hero/decor/`.
 Los efectos siguen las técnicas de los tutoriales de [Olivier Larose](https://blog.olivierlarose.com/tutorials):
 
 | Sección | Efecto |
 | --- | --- |
 | Carga | Palabras que cambian y cortina con borde curvo |
 | Encabezado | Botón de menú magnético y menú lateral con curva |
-| Inicio | Cielo de acuarela que fluye y se abre en círculo (shader WebGL, el cursor lo empuja como pintura), pétalos de sakura que esquivan el cursor, logo letra por letra con leve inclinación 3D y texto deslizante infinito abajo; al bajar, el inicio queda fijo y se aleja como una tarjeta mientras la siguiente sección sube (transición en perspectiva) |
+| Inicio | Cielo de acuarela que fluye y se abre en círculo (shader WebGL, el cursor lo empuja como pintura), paisaje japonés en tres planos con parallax (monte Fuji, pagoda y bruma al fondo; árboles de sakura a los costados; ramas en flor arriba), pétalos que esquivan el cursor, logo letra por letra con leve inclinación 3D y texto deslizante infinito; al bajar, el inicio queda fijo y se aleja como una tarjeta mientras la siguiente sección sube (transición en perspectiva) |
 | Concepto | Sección fija estilo Phin Phin: el meron pan se marca, crece y se dora con el scroll, con pasos tipo sticker y temporizador |
 | Valores | Cartas en abanico: al tocar una, viaja al centro, crece y se da vuelta con su foto |
 | Proverbio | Máscara que sigue al cursor (la «lente» que traduce) |

@@ -90,7 +90,10 @@
   pointer-events: none;
 }
 
+// Por encima de la decoración.
 .tilt {
+  position: relative;
+  z-index: 1;
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -149,32 +152,6 @@
     font-weight: 600;
     color: var(--brown);
   }
-}
-
-// ── Detalles editoriales ──────────────────────
-.side {
-  position: absolute;
-  top: 50%;
-  z-index: 3;
-  margin: 0;
-  writing-mode: vertical-rl;
-  translate: 0 -50%;
-  font-size: clamp(0.72rem, 0.85vw, 0.86rem);
-  font-weight: 600;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: rgba(79, 49, 39, 0.62);
-}
-
-.sideLeft {
-  left: clamp(14px, 2.2vw, 40px);
-  font-family: var(--font-ja);
-  letter-spacing: 0.5em;
-}
-
-.sideRight {
-  right: clamp(14px, 2.2vw, 40px);
 }
 
 // ── Texto deslizante ──────────────────────────
@@ -270,9 +247,6 @@
     max-width: 30ch;
   }
 
-  .side {
-    display: none;
-  }
 }
 
 @keyframes bunnyFloat {
